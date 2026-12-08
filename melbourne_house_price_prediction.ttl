@@ -1,0 +1,125 @@
+@prefix beam: <http://w3id.org/beam/core#> .
+@prefix beamr: <http://w3id.org/beam/risk#> .
+@prefix bi: <http://w3id.org/beam/ext-bi#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix res: <http://tuwien.ac.at/194-01/bi2026/gr003/> .
+@prefix sc: <https://schema.org/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+res:bi2025_project a beam:Project ;
+    rdfs:label "Melbourne House Price Prediction"@en ;
+    beam:hasBusinessObjective res:improvePriceAppraisalReliability ;
+    beam:hasStakeholder res:student_a,
+        res:student_b ;
+    beam:hasSystem res:bi2025_pipeline ;
+    bi:groupNumber "003" ;
+    bi:hasStudent res:student_a,
+        res:student_b .
+
+res:businessDataMiningGoals a beam:Note ;
+    rdfs:label "Business & Data Mining Goals"@en .
+
+res:bi2025_pipeline a beam:System ;
+    rdfs:label "Melbourne House Price Prediction System"@en ;
+    beam:context res:melbourneRealEstateAppraisal ;
+    beam:hasData res:melbourneHousingCSV,
+        res:rawData ;
+    beam:hasProcess res:dataIngestion ;
+    beam:hasTechnicalObjective res:predictMelbourneHousePrice ;
+    beam:hasTechnicalRisk res:biasedOrInaccuratePriceEstimates ;
+    beam:profileMetric beam:maximum,
+        beam:mean,
+        beam:median,
+        beam:minimum,
+        beam:missingValues,
+        beam:rowCount .
+
+res:biasedOrInaccuratePriceEstimates a beamr:Risk ;
+    rdfs:label "Biased or Inaccurate Price Estimates"@en ;
+    beam:impact "High" ;
+    beam:likelihood "Medium" ;
+    beam:successCriteria res:regionalMAEGapAtMost30Percent ;
+    rdfs:comment "Missing values and sparse suburbs skew regional prices"@en .
+
+res:fairAppraisalShare a beam:EvaluationMetric ;
+    rdfs:label "Fair Appraisal Share"@en ;
+    beam:threshold [ a qudt:QuantityValue ;
+            qudt:minInclusive 80.0 ;
+            qudt:unit unit:PERCENT ] ;
+    rdfs:comment "Share of predictions within 15% of actual price"@en .
+
+res:maxRegionalMAEGap a beam:EvaluationMetric ;
+    rdfs:label "Max Regional MAE Gap"@en ;
+    beam:threshold [ a qudt:QuantityValue ;
+            qudt:maxInclusive 30.0 ;
+            qudt:unit unit:PERCENT ] ;
+    rdfs:comment "Relative MAE gap between worst and average Regionname"@en .
+
+res:melbourneRealEstateAppraisal a beam:Context ;
+    rdfs:label "Melbourne Real Estate Appraisal"@en .
+
+res:n80PercentOfAppraisalsWithin15Percent a beam:SuccessCriteria ;
+    rdfs:label "80 percent of appraisals within 15 percent"@en ;
+    beam:evaluationMetric res:fairAppraisalShare ;
+    rdfs:comment "Consistent accuracy across Melbourne regions"@en .
+
+res:predictMelbourneHousePrice a beam:TechnicalObjective ;
+    rdfs:label "Predict Melbourne house price"@en ;
+    beam:contributesTo res:improvePriceAppraisalReliability ;
+    beam:successCriteria res:testMAEAtMost175000AUD ;
+    rdfs:comment "Supervised regression on melb_data.csv"@en .
+
+res:regionalMAEGapAtMost30Percent a beam:SuccessCriteria ;
+    rdfs:label "Regional MAE gap at most 30 percent"@en ;
+    beam:evaluationMetric res:maxRegionalMAEGap ;
+    rdfs:comment "Fair error distribution across Melbourne regions"@en .
+
+res:testMAE a beam:EvaluationMetric ;
+    rdfs:label "Test MAE"@en ;
+    beam:threshold [ a qudt:QuantityValue ;
+            qudt:maxInclusive 175000.0 ;
+            qudt:unit unit:UNITLESS ] ;
+    rdfs:comment "Mean Absolute Error in AUD on held-out test data"@en .
+
+res:testMAEAtMost175000AUD a beam:SuccessCriteria ;
+    rdfs:label "Test MAE at most 175000 AUD"@en ;
+    beam:evaluationMetric res:testMAE ;
+    rdfs:comment "Competitive with Random Forest baselines"@en .
+
+res:improvePriceAppraisalReliability a beam:BusinessObjective ;
+    rdfs:label "Improve price appraisal reliability"@en ;
+    beam:successCriteria res:n80PercentOfAppraisalsWithin15Percent ;
+    rdfs:comment "Help agencies and clients set fair listing prices"@en .
+
+res:melbourneHousingCSV a beam:Data,
+        sc:Dataset ;
+    rdfs:label "Melbourne Housing CSV"@en ;
+    beam:usedBy res:dataIngestion ;
+    sc:description "Melbourne residential property sales records (2016-2017) scraped from Domain.com.au."@en ;
+    sc:license <https://creativecommons.org/licenses/by-nc-sa/4.0/> ;
+    sc:name "melb_data"@en ;
+    sc:url <https://www.kaggle.com/datasets/dansbecker/melbourne-housing-snapshot> .
+
+res:rawData a beam:Data ;
+    rdfs:label "Raw Data"@en ;
+    beam:producedBy res:dataIngestion .
+
+res:student_a a beam:Stakeholder,
+        bi:Student ;
+    rdfs:label "Student A"@en ;
+    bi:studentId "12450783" ;
+    bi:studentRole bi:StudentA .
+
+res:student_b a beam:Stakeholder,
+        bi:Student ;
+    rdfs:label "Student B"@en ;
+    bi:studentId "12448456" ;
+    bi:studentRole bi:StudentB .
+
+res:dataIngestion a beam:Process ;
+    rdfs:label "Data Ingestion"@en ;
+    beam:produce res:rawData ;
+    beam:use res:melbourneHousingCSV .
+

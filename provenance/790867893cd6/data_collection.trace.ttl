@@ -1,0 +1,128 @@
+@prefix beam: <http://w3id.org/beam/core#> .
+@prefix bi: <http://w3id.org/beam/ext-bi#> .
+@prefix cr: <http://mlcommons.org/croissant/> .
+@prefix dqv: <http://www.w3.org/ns/dqv#> .
+@prefix mls: <http://www.w3.org/ns/mls#> .
+@prefix pplan: <http://purl.org/net/p-plan#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix res: <http://tuwien.ac.at/194-01/bi2026/gr003/> .
+@prefix sc: <https://schema.org/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+res:exec_790867893cd6_data_collection
+    a prov:Activity ;
+    rdfs:label "Describe the datasets"@en ;
+    prov:startedAtTime "2026-12-08T01:01:46+01:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-08T01:01:46+01:00"^^xsd:dateTime ;
+    prov:wasAssociatedWith res:exec_790867893cd6_environment ;
+    prov:used res:exec_790867893cd6_melbourneHousingCSV_file .
+
+res:exec_790867893cd6_melbourneHousingCSV_file
+    a prov:Entity, cr:FileObject ;
+    sc:name "melb_data.csv" ;
+    sc:contentSize "2091239 B" ;
+    sc:sha256 "3e449c3e95088da8a3a6b10331a5703f2c951d0740f317f97ed9baf0db1fd9f8" ;
+    sc:encodingFormat "application/vnd.ms-excel" ;
+    cr:recordSet res:exec_790867893cd6_melbourneHousingCSV_file_records .
+
+res:melbourneHousingCSV
+    sc:distribution res:exec_790867893cd6_melbourneHousingCSV_file .
+
+res:exec_790867893cd6_melbourneHousingCSV_file_records
+    a cr:RecordSet ;
+    cr:field res:exec_790867893cd6_melbourneHousingCSV_file_field_Suburb_1, res:exec_790867893cd6_melbourneHousingCSV_file_field_Address_2, res:exec_790867893cd6_melbourneHousingCSV_file_field_Rooms_3, res:exec_790867893cd6_melbourneHousingCSV_file_field_Type_4, res:exec_790867893cd6_melbourneHousingCSV_file_field_Price_5, res:exec_790867893cd6_melbourneHousingCSV_file_field_Method_6, res:exec_790867893cd6_melbourneHousingCSV_file_field_SellerG_7, res:exec_790867893cd6_melbourneHousingCSV_file_field_Date_8, res:exec_790867893cd6_melbourneHousingCSV_file_field_Distance_9, res:exec_790867893cd6_melbourneHousingCSV_file_field_Postcode_10, res:exec_790867893cd6_melbourneHousingCSV_file_field_Bedroom2_11, res:exec_790867893cd6_melbourneHousingCSV_file_field_Bathroom_12, res:exec_790867893cd6_melbourneHousingCSV_file_field_Car_13, res:exec_790867893cd6_melbourneHousingCSV_file_field_Landsize_14, res:exec_790867893cd6_melbourneHousingCSV_file_field_BuildingArea_15, res:exec_790867893cd6_melbourneHousingCSV_file_field_YearBuilt_16, res:exec_790867893cd6_melbourneHousingCSV_file_field_CouncilArea_17, res:exec_790867893cd6_melbourneHousingCSV_file_field_Lattitude_18, res:exec_790867893cd6_melbourneHousingCSV_file_field_Longtitude_19, res:exec_790867893cd6_melbourneHousingCSV_file_field_Regionname_20, res:exec_790867893cd6_melbourneHousingCSV_file_field_Propertycount_21 .
+
+res:exec_790867893cd6_melbourneHousingCSV_file_field_Suburb_1
+    a cr:Field ;
+    sc:name "Suburb" .
+
+res:exec_790867893cd6_melbourneHousingCSV_file_field_Address_2
+    a cr:Field ;
+    sc:name "Address" .
+
+res:exec_790867893cd6_melbourneHousingCSV_file_field_Rooms_3
+    a cr:Field ;
+    sc:name "Rooms" .
+
+res:exec_790867893cd6_melbourneHousingCSV_file_field_Type_4
+    a cr:Field ;
+    sc:name "Type" .
+
+res:exec_790867893cd6_melbourneHousingCSV_file_field_Price_5
+    a cr:Field ;
+    sc:name "Price" .
+
+res:exec_790867893cd6_melbourneHousingCSV_file_field_Method_6
+    a cr:Field ;
+    sc:name "Method" .
+
+res:exec_790867893cd6_melbourneHousingCSV_file_field_SellerG_7
+    a cr:Field ;
+    sc:name "SellerG" .
+
+res:exec_790867893cd6_melbourneHousingCSV_file_field_Date_8
+    a cr:Field ;
+    sc:name "Date" .
+
+res:exec_790867893cd6_melbourneHousingCSV_file_field_Distance_9
+    a cr:Field ;
+    sc:name "Distance" .
+
+res:exec_790867893cd6_melbourneHousingCSV_file_field_Postcode_10
+    a cr:Field ;
+    sc:name "Postcode" .
+
+res:exec_790867893cd6_melbourneHousingCSV_file_field_Bedroom2_11
+    a cr:Field ;
+    sc:name "Bedroom2" .
+
+res:exec_790867893cd6_melbourneHousingCSV_file_field_Bathroom_12
+    a cr:Field ;
+    sc:name "Bathroom" .
+
+res:exec_790867893cd6_melbourneHousingCSV_file_field_Car_13
+    a cr:Field ;
+    sc:name "Car" .
+
+res:exec_790867893cd6_melbourneHousingCSV_file_field_Landsize_14
+    a cr:Field ;
+    sc:name "Landsize" .
+
+res:exec_790867893cd6_melbourneHousingCSV_file_field_BuildingArea_15
+    a cr:Field ;
+    sc:name "BuildingArea" .
+
+res:exec_790867893cd6_melbourneHousingCSV_file_field_YearBuilt_16
+    a cr:Field ;
+    sc:name "YearBuilt" .
+
+res:exec_790867893cd6_melbourneHousingCSV_file_field_CouncilArea_17
+    a cr:Field ;
+    sc:name "CouncilArea" .
+
+res:exec_790867893cd6_melbourneHousingCSV_file_field_Lattitude_18
+    a cr:Field ;
+    sc:name "Lattitude" .
+
+res:exec_790867893cd6_melbourneHousingCSV_file_field_Longtitude_19
+    a cr:Field ;
+    sc:name "Longtitude" .
+
+res:exec_790867893cd6_melbourneHousingCSV_file_field_Regionname_20
+    a cr:Field ;
+    sc:name "Regionname" .
+
+res:exec_790867893cd6_melbourneHousingCSV_file_field_Propertycount_21
+    a cr:Field ;
+    sc:name "Propertycount" .
+
+res:exec_790867893cd6_melbourneHousingCSV_file_records_rowCount
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_790867893cd6_melbourneHousingCSV_file_records ;
+    dqv:isMeasurementOf beam:rowCount ;
+    dqv:value "13580"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_790867893cd6_data_collection .
+

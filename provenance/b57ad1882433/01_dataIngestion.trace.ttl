@@ -1,0 +1,663 @@
+@prefix beam: <http://w3id.org/beam/core#> .
+@prefix bi: <http://w3id.org/beam/ext-bi#> .
+@prefix cr: <http://mlcommons.org/croissant/> .
+@prefix dqv: <http://www.w3.org/ns/dqv#> .
+@prefix mls: <http://www.w3.org/ns/mls#> .
+@prefix pplan: <http://purl.org/net/p-plan#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix res: <http://tuwien.ac.at/194-01/bi2026/gr003/> .
+@prefix sc: <https://schema.org/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+res:exec_b57ad1882433_01_dataIngestion
+    a prov:Activity, pplan:Activity ;
+    rdfs:label "Data Ingestion"@en ;
+    pplan:correspondsToStep res:dataIngestion ;
+    prov:startedAtTime "2026-12-08T01:16:05+01:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-08T01:16:05+01:00"^^xsd:dateTime ;
+    beam:cpuSeconds "0.34375"^^xsd:decimal ;
+    prov:used res:exec_b57ad1882433_melbourneHousingCSV_file ;
+    prov:wasAssociatedWith res:student_a, res:exec_b57ad1882433_environment ;
+    rdfs:comment "phase: data_understanding; status: ok"@en ;
+    rdfs:comment "Ingested melb_data.csv into raw_data (13580 rows, 21 columns). Audited data types, missing values, numeric distributions, zero-value anomalies, correlations, and Price breakdown across Type and Regionname."@en .
+
+res:exec_b57ad1882433_rawData
+    a prov:Entity, pplan:Entity, sc:Dataset ;
+    pplan:correspondsToVariable res:rawData ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion ;
+    prov:wasDerivedFrom res:exec_b57ad1882433_melbourneHousingCSV_file ;
+    prov:generatedAtTime "2026-12-08T01:16:05+01:00"^^xsd:dateTime ;
+    cr:recordSet res:exec_b57ad1882433_rawData_records ;
+    sc:sha256 "401e9e638e5c9bbeab3bc593267bac8c7c1dcc16cb6b5356792899fdb482f5ab" ;
+    prov:wasAttributedTo res:student_a .
+
+res:exec_b57ad1882433_rawData_records
+    a cr:RecordSet ;
+    cr:field res:exec_b57ad1882433_rawData_field_Suburb, res:exec_b57ad1882433_rawData_field_Address, res:exec_b57ad1882433_rawData_field_Rooms, res:exec_b57ad1882433_rawData_field_Type, res:exec_b57ad1882433_rawData_field_Price, res:exec_b57ad1882433_rawData_field_Method, res:exec_b57ad1882433_rawData_field_SellerG, res:exec_b57ad1882433_rawData_field_Date, res:exec_b57ad1882433_rawData_field_Distance, res:exec_b57ad1882433_rawData_field_Postcode, res:exec_b57ad1882433_rawData_field_Bedroom2, res:exec_b57ad1882433_rawData_field_Bathroom, res:exec_b57ad1882433_rawData_field_Car, res:exec_b57ad1882433_rawData_field_Landsize, res:exec_b57ad1882433_rawData_field_BuildingArea, res:exec_b57ad1882433_rawData_field_YearBuilt, res:exec_b57ad1882433_rawData_field_CouncilArea, res:exec_b57ad1882433_rawData_field_Lattitude, res:exec_b57ad1882433_rawData_field_Longtitude, res:exec_b57ad1882433_rawData_field_Regionname, res:exec_b57ad1882433_rawData_field_Propertycount .
+
+res:exec_b57ad1882433_rawData_records_rowCount
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_records ;
+    dqv:isMeasurementOf beam:rowCount ;
+    dqv:value "13580"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_Suburb
+    a cr:Field ;
+    sc:name "Suburb" ;
+    cr:dataType sc:Text .
+
+res:exec_b57ad1882433_rawData_field_Suburb_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_Suburb ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_Address
+    a cr:Field ;
+    sc:name "Address" ;
+    cr:dataType sc:Text .
+
+res:exec_b57ad1882433_rawData_field_Address_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_Address ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_Rooms
+    a cr:Field ;
+    sc:name "Rooms" ;
+    cr:dataType sc:Integer .
+
+res:exec_b57ad1882433_rawData_field_Rooms_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_Rooms ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_Rooms_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_Rooms ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_Rooms_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_Rooms ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "10"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_Rooms_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_Rooms ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "2.9379970544919"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_Rooms_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_Rooms ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "3.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_Type
+    a cr:Field ;
+    sc:name "Type" ;
+    cr:dataType sc:Text .
+
+res:exec_b57ad1882433_rawData_field_Type_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_Type ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_Price
+    a cr:Field ;
+    sc:name "Price" ;
+    cr:dataType sc:Float .
+
+res:exec_b57ad1882433_rawData_field_Price_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_Price ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_Price_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_Price ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "85000.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_Price_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_Price ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "9000000.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_Price_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_Price ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "1075684.079455081"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_Price_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_Price ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "903000.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_Method
+    a cr:Field ;
+    sc:name "Method" ;
+    cr:dataType sc:Text .
+
+res:exec_b57ad1882433_rawData_field_Method_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_Method ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_SellerG
+    a cr:Field ;
+    sc:name "SellerG" ;
+    cr:dataType sc:Text .
+
+res:exec_b57ad1882433_rawData_field_SellerG_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_SellerG ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_Date
+    a cr:Field ;
+    sc:name "Date" ;
+    cr:dataType sc:Text .
+
+res:exec_b57ad1882433_rawData_field_Date_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_Date ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_Distance
+    a cr:Field ;
+    sc:name "Distance" ;
+    cr:dataType sc:Float .
+
+res:exec_b57ad1882433_rawData_field_Distance_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_Distance ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_Distance_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_Distance ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_Distance_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_Distance ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "48.1"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_Distance_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_Distance ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "10.13777614138439"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_Distance_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_Distance ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "9.2"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_Postcode
+    a cr:Field ;
+    sc:name "Postcode" ;
+    cr:dataType sc:Float .
+
+res:exec_b57ad1882433_rawData_field_Postcode_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_Postcode ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_Postcode_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_Postcode ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "3000.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_Postcode_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_Postcode ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "3977.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_Postcode_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_Postcode ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "3105.301914580265"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_Postcode_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_Postcode ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "3084.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_Bedroom2
+    a cr:Field ;
+    sc:name "Bedroom2" ;
+    cr:dataType sc:Float .
+
+res:exec_b57ad1882433_rawData_field_Bedroom2_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_Bedroom2 ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_Bedroom2_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_Bedroom2 ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_Bedroom2_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_Bedroom2 ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "20.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_Bedroom2_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_Bedroom2 ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "2.9147275405007362"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_Bedroom2_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_Bedroom2 ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "3.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_Bathroom
+    a cr:Field ;
+    sc:name "Bathroom" ;
+    cr:dataType sc:Float .
+
+res:exec_b57ad1882433_rawData_field_Bathroom_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_Bathroom ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_Bathroom_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_Bathroom ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_Bathroom_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_Bathroom ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "8.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_Bathroom_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_Bathroom ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "1.5342415316642122"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_Bathroom_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_Bathroom ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "1.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_Car
+    a cr:Field ;
+    sc:name "Car" ;
+    cr:dataType sc:Float .
+
+res:exec_b57ad1882433_rawData_field_Car_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_Car ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "62"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_Car_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_Car ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_Car_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_Car ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "10.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_Car_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_Car ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "1.6100754549489569"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_Car_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_Car ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "2.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_Landsize
+    a cr:Field ;
+    sc:name "Landsize" ;
+    cr:dataType sc:Float .
+
+res:exec_b57ad1882433_rawData_field_Landsize_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_Landsize ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_Landsize_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_Landsize ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_Landsize_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_Landsize ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "433014.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_Landsize_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_Landsize ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "558.4161266568483"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_Landsize_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_Landsize ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "440.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_BuildingArea
+    a cr:Field ;
+    sc:name "BuildingArea" ;
+    cr:dataType sc:Float .
+
+res:exec_b57ad1882433_rawData_field_BuildingArea_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_BuildingArea ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "6450"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_BuildingArea_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_BuildingArea ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_BuildingArea_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_BuildingArea ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "44515.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_BuildingArea_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_BuildingArea ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "151.96764988779805"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_BuildingArea_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_BuildingArea ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "126.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_YearBuilt
+    a cr:Field ;
+    sc:name "YearBuilt" ;
+    cr:dataType sc:Float .
+
+res:exec_b57ad1882433_rawData_field_YearBuilt_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_YearBuilt ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "5375"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_YearBuilt_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_YearBuilt ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "1196.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_YearBuilt_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_YearBuilt ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "2018.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_YearBuilt_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_YearBuilt ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "1964.6842169408897"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_YearBuilt_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_YearBuilt ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "1970.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_CouncilArea
+    a cr:Field ;
+    sc:name "CouncilArea" ;
+    cr:dataType sc:Text .
+
+res:exec_b57ad1882433_rawData_field_CouncilArea_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_CouncilArea ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "1369"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_Lattitude
+    a cr:Field ;
+    sc:name "Lattitude" ;
+    cr:dataType sc:Float .
+
+res:exec_b57ad1882433_rawData_field_Lattitude_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_Lattitude ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_Lattitude_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_Lattitude ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "-38.18255"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_Lattitude_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_Lattitude ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "-37.40853"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_Lattitude_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_Lattitude ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "-37.80920273343152"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_Lattitude_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_Lattitude ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "-37.802355"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_Longtitude
+    a cr:Field ;
+    sc:name "Longtitude" ;
+    cr:dataType sc:Float .
+
+res:exec_b57ad1882433_rawData_field_Longtitude_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_Longtitude ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_Longtitude_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_Longtitude ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "144.43181"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_Longtitude_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_Longtitude ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "145.52635"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_Longtitude_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_Longtitude ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "144.99521618777615"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_Longtitude_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_Longtitude ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "145.0001"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_Regionname
+    a cr:Field ;
+    sc:name "Regionname" ;
+    cr:dataType sc:Text .
+
+res:exec_b57ad1882433_rawData_field_Regionname_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_Regionname ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_Propertycount
+    a cr:Field ;
+    sc:name "Propertycount" ;
+    cr:dataType sc:Float .
+
+res:exec_b57ad1882433_rawData_field_Propertycount_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_Propertycount ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_Propertycount_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_Propertycount ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "249.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_Propertycount_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_Propertycount ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "21650.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_Propertycount_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_Propertycount ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "7454.417378497791"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
+res:exec_b57ad1882433_rawData_field_Propertycount_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_b57ad1882433_rawData_field_Propertycount ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "6555.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_b57ad1882433_01_dataIngestion .
+
