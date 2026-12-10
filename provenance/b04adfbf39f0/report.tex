@@ -1,0 +1,309 @@
+\documentclass[sigplan,screen,nonacm]{acmart}
+\usepackage{longtable,tabularx,multicol,balance}
+\definecolor{met}{HTML}{1A7F37}
+\definecolor{notmet}{HTML}{CF222E}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\settopmatter{printfolios=true}
+\begin{document}
+\title{Melbourne House Price Prediction}
+\subtitle{CRISP-DM project report}
+\author{Student A}
+\affiliation{\department{Student ID 12450783}\country{}}
+\author{Student B}
+\affiliation{\department{Student ID 12448456}\country{}}
+\renewcommand{\shortauthors}{Student A and Student B}
+\keywords{CRISP-DM, provenance, PROV-O}
+\maketitle
+\balance
+
+\section{Run summary}
+This report was generated from the PROV-O execution bundle of run \texttt{b04adfbf39f0}. The run executed 5 notebook cells without errors. 0 of 0 metrics met their threshold. The project was drawn in the BEAM notation~\cite{beam} with Tool4Boxology~\cite{tool4boxology}; the notebook follows the phases of CRISP-DM~\cite{crispdm} and records every cell's run with PROV-O~\cite{provo}. Appendix~\ref{app:pipeline} lists every cell's run, Appendix~\ref{app:values} the values the cells produced, Appendix~\ref{app:profiles} the data profiles of the tables, and Appendices~\ref{app:environment} and~\ref{app:files} the software environment and the provenance files.
+\par\medskip\noindent\begin{minipage}{\columnwidth}
+\captionof{table}{The run this report is about}
+\small
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+Project & Melbourne House Price Prediction (\texttt{res:\allowbreak{}bi2025\_\allowbreak{}project}) \\
+Students & Student A (12450783) and Student B (12448456), group 003 \\
+Run & \texttt{b04adfbf39f0} \\
+Execution bundle & \texttt{provenance/\allowbreak{}b04adfbf39f0/\allowbreak{}execution\_\allowbreak{}bundle.\allowbreak{}ttl} (2,141 triples) \\
+Generated & 2026-12-10 19:11:53+01:00 \\
+Git commit & \texttt{37268d80\allowbreak{}6a4ce352\allowbreak{}f2d931fc\allowbreak{}7baa23a7\allowbreak{}63366f13} \\
+Environment & Python 3.12.15 on macOS-27.2.1-arm64-arm-64bit \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par\medskip
+
+\section{Business understanding}
+\subsection{Stakeholders}
+\par\medskip\noindent\begin{minipage}{\columnwidth}
+\captionof{table}{The project's stakeholders and the cells each of them ran}
+\small
+\begin{tabularx}{\linewidth}{@{}L{1.6cm}L{2cm}Y@{}}
+\toprule
+\textbf{Name} & \textbf{IRI} & \textbf{Cells run} \\
+\midrule
+Student A & \texttt{res:\allowbreak{}student\_\allowbreak{}a} & Describe the datasets, Data Ingestion \\
+Student B & \texttt{res:\allowbreak{}student\_\allowbreak{}b} & Data Cleaning, Feature Engineering \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par\medskip
+
+\subsection{Business objectives}
+\begin{itemize}
+\item \textbf{Improve price appraisal reliability}
+\begin{itemize}
+\item 80 percent of appraisals within 15 percent (measured by Fair Appraisal Share): \emph{not evaluated}
+\end{itemize}
+\end{itemize}
+\subsection{Technical objectives}
+\begin{itemize}
+\item \textbf{Predict Melbourne house price}
+\begin{itemize}
+\item Test MAE at most 175000 AUD (measured by Test MAE): \emph{not evaluated}
+\end{itemize}
+\end{itemize}
+\subsection{Risks}
+\begin{itemize}
+\item \textbf{Biased or Inaccurate Price Estimates}, impact High, likelihood Medium
+\begin{itemize}
+\item Regional MAE gap at most 30 percent (measured by Max Regional MAE Gap): \emph{not evaluated}
+\end{itemize}
+\end{itemize}
+\section{Data understanding}
+The data profiles of the tables the cells produced from these datasets are in Appendix~\ref{app:profiles}.
+\subsection{Source datasets}
+\paragraph{melb\_data}
+Melbourne residential property sales records (2016-2017) scraped from Domain.com.au. Source:~\cite{data:melbourneHousingCSV}.
+\par\medskip\noindent\begin{minipage}{\columnwidth}
+\captionof{table}{Source dataset: melb\_data}
+\small
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+Dataset & \texttt{res:\allowbreak{}melbourneHousingCSV} \\
+URL & \url{https://www.kaggle.com/datasets/dansbecker/melbourne-housing-snapshot} \\
+License & \url{https://creativecommons.org/licenses/by-nc-sa/4.0/} \\
+File & \texttt{melb\_\allowbreak{}data.\allowbreak{}csv} \\
+Size & 2091239 B, 13,580 rows, 21 columns \\
+SHA-256 & \texttt{3e449c3e\allowbreak{}95088da8\allowbreak{}a3a6b103\allowbreak{}31a5703f\allowbreak{}2c951d07\allowbreak{}40f317f9\allowbreak{}7ed9baf0\allowbreak{}db1fd9f8} \\
+Note & Melbourne Housing Snapshot (melb\_data.csv) sourced from Kaggle under CC BY-NC-SA 4.0. Contains 2016-2017 Melbourne residential property sales scraped from Domain.com.au with Price in AUD. \\
+Note & Upstream provenance: Static September 2017 snapshot of Tony Pino's weekly Domain.com.au scrape; rows with missing Price were removed upstream, and Bedroom2 was scraped from a secondary source. \\
+Attributed to & Student A \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par\medskip
+
+\section{Evaluation}
+0 of 0 metrics met their threshold. The values they were computed from, and where those came from, are in Appendix~\ref{app:values}.
+\emph{None.}
+
+\begin{thebibliography}{99}
+\bibitem{beam} F.~J. Ekaputra, A. Prock, and E. Kiesling. 2025. Towards Supporting AI System Engineering with an Extended Boxology Notation. In \emph{KG-STAR Workshop at ESWC 2025} (CEUR Workshop Proceedings, Vol.~4018). \url{https://ceur-ws.org/Vol-4018/}
+\bibitem{tool4boxology} J.~E. Bendler, Y. Chudasama, M. Forghani, E. Iglesias, D. Purohit, J. Roney, A. ten Teije, F. van Harmelen, and M.-E. Vidal. 2026. Tool4Boxology: A Semantic Toolbox for Constructing and Analysing Neuro-Symbolic Architectures. In \emph{The Semantic Web: 23rd European Semantic Web Conference, ESWC 2026}. Springer, 191--211. \url{https://doi.org/10.1007/978-3-032-25159-6_11}
+\bibitem{crispdm} P. Chapman, J. Clinton, R. Kerber, T. Khabaza, T. Reinartz, C. Shearer, and R. Wirth. 2000. \emph{CRISP-DM 1.0: Step-by-step data mining guide}. SPSS.
+\bibitem{provo} T. Lebo, S. Sahoo, and D. McGuinness (Eds.). 2013. \emph{PROV-O: The PROV Ontology}. W3C Recommendation. \url{https://www.w3.org/TR/prov-o/}
+\bibitem{data:melbourneHousingCSV} \emph{melb\_data}. Dataset. \url{https://www.kaggle.com/datasets/dansbecker/melbourne-housing-snapshot} License: \url{https://creativecommons.org/licenses/by-nc-sa/4.0/}
+\end{thebibliography}
+\appendix
+\onecolumn
+\section{Pipeline execution}\label{app:pipeline}
+Every cell's run is a \texttt{prov:Activity}; the values it produces are entities generated by it. Times are wall-clock start times; CPU is the cell's CPU time in seconds.
+{\footnotesize
+\begin{longtable}{@{}L{3cm}L{2.3cm}L{2.2cm}rrL{4.4cm}@{}}
+\toprule
+\textbf{Cell} & \textbf{Phase} & \textbf{By} & \textbf{Start} & \textbf{CPU s} & \textbf{Inputs $\rightarrow$ outputs} \\
+\midrule
+\endhead
+Describe the datasets & Data Understanding & Student A & 19:11:45 & -- & melb\_\allowbreak{}data.csv $\rightarrow$ -- \\
+Data Ingestion & Data Understanding & Student A & 19:11:48 & 1.237 & melb\_\allowbreak{}data.csv $\rightarrow$ raw\_\allowbreak{}data \\
+Data Cleaning & Data Preparation & Student B & 19:11:51 & 0.01831 & raw\_\allowbreak{}data $\rightarrow$ cleaned\_\allowbreak{}data \\
+Feature Engineering & Data Preparation & Student B & 19:11:52 & 0.01141 & cleaned\_\allowbreak{}data $\rightarrow$ prepared\_\allowbreak{}data \\
+Compile results & Results & -- & 19:11:53 & 0.000277 & raw\_\allowbreak{}data, cleaned\_\allowbreak{}data, prepared\_\allowbreak{}data $\rightarrow$ -- \\
+\bottomrule
+\end{longtable}}
+
+\subsection{Notes recorded with the runs}
+\begin{description}
+\item[{Data Ingestion}] Ingested melb\_data.csv (13,580 rows, 21 columns, 0 exact duplicates). Target Price is strongly right-skewed (skew=2.24, median 903k AUD, max 9.0M AUD). Four columns have missing values: BuildingArea (47.50\%), YearBuilt (39.58\%), CouncilArea (10.08\%), and Car (0.46\%). \newline Domain anomalies identified for Data Preparation: 1,939 rows with Landsize=0, 17 rows with BuildingArea=0, 34 rows with Bathroom=0, 2 implausible YearBuilt values below 1850 (min 1196), extreme area outliers (Landsize max 433,014; BuildingArea max 44,515), and high redundancy between Rooms and Bedroom2. \newline Severe regional imbalance detected: Southern, Northern, and Western Metropolitan represent 84.9\% of sales, whereas Eastern (53), Northern (41), and Western Victoria (32) are sparse with much lower median prices (400k-670k vs 1.25M AUD in Southern Metropolitan), directly motivating subgroup MAE fairness checks. \newline External domain-expert questions (CRISP-DM 2f): (1) Do Landsize=0 records for houses/townhouses (310 rows) reflect missing registry entries or shared strata titles? (2) Is YearBuilt=1196 a clerical typo for 1996, and how were historical renovation years recorded? (3) Does the low sample count in regional Victoria (32-53 rows) reflect true transaction volume or Domain.com.au scraping bias? (4) Do undisclosed/passed-in auction outcomes (Method PN, SN, PI) introduce selection bias into observed sale prices? \newline Attribute units \& planned Data Preparation actions (CRISP-DM 2a, 2g): Units are Price in AUD, Distance in km, Landsize and BuildingArea in m2, Lattitude/Longtitude in decimal degrees, and Rooms/Bathroom/Car/Propertycount as counts. Planned preparation steps: exclude Address (near-unique ID) and Bedroom2 (redundant with Rooms, r=0.944, max=20); set YearBuilt \textless{} 1850 (rows 2079, 9968) and Landsize=0 for houses/townhouses (310 rows) to NaN while retaining Landsize=0 for units; cap or null impossible area outliers (e.g., Landsize=433,014 m2, BuildingArea=44,515 m2); apply train-only imputation with missingness indicators for BuildingArea (47.5\%) and YearBuilt (39.6\%); and evaluate log1p(Price) target transformation to address right-skewness (skew 2.24 -\textgreater{} 0.18). \newline \emph{Keywords:} data-understanding, eda, anomaly-audit
+\item[{Data Cleaning}] 3a Attribute removal (5 columns, 21 -\textgreater{} 16): Address: near-unique identifier, no generalisable signal; Bedroom2: redundant with Rooms (r=0.944), scraped from a secondary source, max 20 implausible; Method: sale outcome only known after the auction/sale; unavailable at appraisal time (target leakage); SellerG: agency identity (268 levels) describes the seller's agent, not the property; would encode agency branding into fair-price appraisals; Postcode: redundant with Suburb, Lattitude/Longtitude and CouncilArea; numeric coding has no ordinal meaning. \newline 3a Implausible values set to NaN, rows retained (all 13,580 kept, Price complete): YearBuilt \textless{} 1850 (pre-settlement of Melbourne, e.g. 1196): 2 rows; Landsize == 0 for houses/townhouses (unit strata lots keep 0): 310 rows; BuildingArea \textless{} 1 m2: 17 rows; BuildingArea \textgreater{} 3000 m2 (e.g. 44,515 m2 for a 5-room house): 4 rows; Bathroom == 0 (every dwelling has at least one): 34 rows. Rationale: a missing value is honest, an impossible one silently distorts the model; only 367 cells are affected, so removing rows would discard valid information in the other columns. \newline 3a Format fixes: Date parsed as day-first datetime (format \%d/\%m/\%Y, range 2016-01-28 to 2017-09-23); CouncilArea missing (1,369 rows, 10.08\%) mapped to the explicit level 'Unknown' because it is a label, not a measurement; Suburb, Type, CouncilArea and Regionname cast to categorical. Deterministic, rule-based step without fitted statistics, so it can run before the train/test split without leakage. Reproduce: run 01\_dataIngestion then this cell; output fingerprint recorded as sc:sha256. \newline 3b Considered but not applied: (i) removing rows with any NaN - would keep only \textasciitilde{}6,200 of 13,580 rows (BuildingArea 47.5\%, YearBuilt 39.6\% missing) and bias the sample towards newer, documented properties; (ii) removing Price outliers (max 9.0M AUD) - they are genuine luxury sales that appraisals must cover; handled by the log transform instead; (iii) capping or nulling large Landsize values (max 433,014 m2) - several are genuine rural/acreage lots in Western and Northern Victoria, so they are compressed with log1p in Feature Engineering rather than altered; (iv) imputing missing values here - imputation uses statistics and must be fitted on the training split only (done in the Modeling pipeline) to avoid test-set leakage; (v) removing Suburb - kept as a grouping column for finer-grained error analysis. \newline \emph{Keywords:} data-preparation, cleaning, plausibility-rules
+\item[{Feature Engineering}] 3a Applied derived attributes: SaleYear, SaleMonth, DaysSinceStart (market trend and seasonality from Date); PropertyAge = SaleYear - YearBuilt (negative values from off-the-plan sales clipped to 0); LogLandsize, LogBuildingArea = log1p(area) to compress heavy right tails; BathroomsPerRoom = Bathroom / Rooms as a quality/luxury proxy; missingness indicators for BuildingArea, YearBuilt, Landsize, Car, Bathroom (missing BuildingArea and YearBuilt are not random - they correlate with Type and Regionname, so the flag itself carries signal); one-hot encoding of Type (3) and Regionname (8); target LogPrice = log1p(Price), skew 2.24 -\textgreater{} 0.18. \newline 3a Output: 13580 rows, 30 feature columns, targets Price and LogPrice, grouping columns Regionname, Type, Suburb, CouncilArea kept only for subgroup (fairness) evaluation, not as model input besides their one-hot versions. Every operation is row-wise and uses no statistics of the target or of other rows (except DaysSinceStart, anchored to the fixed first sale date 2016-01-28), so it is leakage-free before the split. Left for the training pipeline (fit on training data only): median imputation of PropertyAge, LogBuildingArea, LogLandsize, Car, Bathroom, BathroomsPerRoom; standard scaling only if a scale-sensitive model (e.g. linear regression, kNN) is used. \newline 3c Derived attributes analysed but not applied: (i) target/mean encoding of Suburb (314 levels) - high potential, but must be fitted inside cross-validation folds to avoid leakage, so left to Modeling; (ii) one-hot CouncilArea (34 levels) - largely redundant with Regionname and coordinates, sparse; (iii) price per m2 - derived from the target, would leak; (iv) BuildingArea/Landsize ratio - undefined for units with Landsize 0 and half of BuildingArea missing; (v) distance to coast or nearest train station - needs external data; (vi) geographic clusters (k-means on Lattitude/Longtitude) - low added value for tree models which split on coordinates directly; (vii) binning of Distance or Rooms - discards information for tree-based models. \newline 3d Potential external data sources (not integrated): ABS Census 2016 suburb-level statistics and SEIFA index (income, education; note: socio-economic proxies may amplify regional bias, see risk 'Biased or Inaccurate Price Estimates'); Public Transport Victoria GTFS stops for distance to nearest train/tram station; Victorian school zones and school performance; Crime Statistics Agency Victoria offence rates per suburb; Vicmap Planning zoning, heritage and flood overlays; Reserve Bank of Australia cash rate and CoreLogic Melbourne home value index per sale month (market dynamics); Domain/REA listing history (days on market, prior sale price) and Valuer-General Victoria median prices per suburb. Join keys available: Suburb, Postcode, Lattitude/Longtitude and sale month. \newline \emph{Keywords:} data-preparation, feature-engineering, encoding, target-transform
+\end{description}
+\section{Values produced}\label{app:values}
+Each value a cell produced, the cell that generated it, what it was derived from, and the first 12 hex digits of its SHA-256 fingerprint.
+{\footnotesize
+\begin{longtable}{@{}L{2.8cm}L{2.8cm}L{3cm}L{2cm}L{4cm}@{}}
+\toprule
+\textbf{Value} & \textbf{Generated by} & \textbf{Derived from} & \textbf{SHA-256} & \textbf{Description} \\
+\midrule
+\endhead
+\texttt{raw\_\allowbreak{}data} & Data Ingestion & melb\_\allowbreak{}data.csv & \texttt{401e9e638e5c} & Attributed to Student A. \\
+\texttt{cleaned\_\allowbreak{}data} & Data Cleaning & raw\_\allowbreak{}data & \texttt{df5c893337ed} & Melbourne sales with identifier/redundant/leaking attributes removed and implausible values set to missing; all 13,580 rows retained. Attributed to Student B. \\
+\texttt{prepared\_\allowbreak{}data} & Feature Engineering & cleaned\_\allowbreak{}data & \texttt{7a3d369d2bbc} & Model-ready Melbourne sales table: 30 engineered features, targets Price (AUD) and LogPrice, grouping columns for fairness evaluation. Attributed to Student B. \\
+\bottomrule
+\end{longtable}}
+
+\section{Data profiles}\label{app:profiles}
+The columns of every table a cell produced (Croissant) and the statistics computed on them (DQV measurements).
+\subsection{raw\_data}
+13,580 rows, 21 columns; generated by Data Ingestion.
+{\footnotesize
+\begin{longtable}{@{}llrrrrr@{}}
+\toprule
+\textbf{Column} & \textbf{Type} & \textbf{Missing} & \textbf{Min} & \textbf{Max} & \textbf{Mean} & \textbf{Median} \\
+\midrule
+\endhead
+\texttt{Suburb} & Text & 0 & -- & -- & -- & -- \\
+\texttt{Address} & Text & 0 & -- & -- & -- & -- \\
+\texttt{Rooms} & Integer & 0 & 1 & 10 & 2.938 & 3 \\
+\texttt{Type} & Text & 0 & -- & -- & -- & -- \\
+\texttt{Price} & Float & 0 & 85,000 & 9,000,000 & 1,075,684 & 903,000 \\
+\texttt{Method} & Text & 0 & -- & -- & -- & -- \\
+\texttt{SellerG} & Text & 0 & -- & -- & -- & -- \\
+\texttt{Date} & Text & 0 & -- & -- & -- & -- \\
+\texttt{Distance} & Float & 0 & 0 & 48.1 & 10.14 & 9.2 \\
+\texttt{Postcode} & Float & 0 & 3000 & 3977 & 3105 & 3084 \\
+\texttt{Bedroom2} & Float & 0 & 0 & 20 & 2.915 & 3 \\
+\texttt{Bathroom} & Float & 0 & 0 & 8 & 1.534 & 1 \\
+\texttt{Car} & Float & 62 & 0 & 10 & 1.61 & 2 \\
+\texttt{Landsize} & Float & 0 & 0 & 433,014 & 558.4 & 440 \\
+\texttt{BuildingArea} & Float & 6450 & 0 & 44,515 & 152 & 126 \\
+\texttt{YearBuilt} & Float & 5375 & 1196 & 2018 & 1965 & 1970 \\
+\texttt{CouncilArea} & Text & 1369 & -- & -- & -- & -- \\
+\texttt{Lattitude} & Float & 0 & -38.18 & -37.41 & -37.81 & -37.8 \\
+\texttt{Longtitude} & Float & 0 & 144.4 & 145.5 & 145 & 145 \\
+\texttt{Regionname} & Text & 0 & -- & -- & -- & -- \\
+\texttt{Propertycount} & Float & 0 & 249 & 21,650 & 7454 & 6555 \\
+\bottomrule
+\end{longtable}}
+
+\subsection{cleaned\_data}
+13,580 rows, 16 columns; generated by Data Cleaning.
+{\footnotesize
+\begin{longtable}{@{}llrrrrr@{}}
+\toprule
+\textbf{Column} & \textbf{Type} & \textbf{Missing} & \textbf{Min} & \textbf{Max} & \textbf{Mean} & \textbf{Median} \\
+\midrule
+\endhead
+\texttt{Suburb} & Text & 0 & -- & -- & -- & -- \\
+\texttt{Rooms} & Integer & 0 & 1 & 10 & 2.938 & 3 \\
+\texttt{Type} & Text & 0 & -- & -- & -- & -- \\
+\texttt{Price} & Float & 0 & 85,000 & 9,000,000 & 1,075,684 & 903,000 \\
+\texttt{Date} & DateTime & 0 & -- & -- & -- & -- \\
+\texttt{Distance} & Float & 0 & 0 & 48.1 & 10.14 & 9.2 \\
+\texttt{Bathroom} & Float & 34 & 1 & 8 & 1.538 & 1 \\
+\texttt{Car} & Float & 62 & 0 & 10 & 1.61 & 2 \\
+\texttt{Landsize} & Float & 310 & 0 & 433,014 & 571.5 & 454.5 \\
+\texttt{BuildingArea} & Float & 6471 & 1 & 1561 & 144.3 & 126 \\
+\texttt{YearBuilt} & Float & 5377 & 1850 & 2018 & 1965 & 1970 \\
+\texttt{CouncilArea} & Text & 0 & -- & -- & -- & -- \\
+\texttt{Lattitude} & Float & 0 & -38.18 & -37.41 & -37.81 & -37.8 \\
+\texttt{Longtitude} & Float & 0 & 144.4 & 145.5 & 145 & 145 \\
+\texttt{Regionname} & Text & 0 & -- & -- & -- & -- \\
+\texttt{Propertycount} & Float & 0 & 249 & 21,650 & 7454 & 6555 \\
+\bottomrule
+\end{longtable}}
+
+\subsection{prepared\_data}
+13,580 rows, 36 columns; generated by Feature Engineering.
+{\footnotesize
+\begin{longtable}{@{}llrrrrr@{}}
+\toprule
+\textbf{Column} & \textbf{Type} & \textbf{Missing} & \textbf{Min} & \textbf{Max} & \textbf{Mean} & \textbf{Median} \\
+\midrule
+\endhead
+\texttt{Rooms} & Integer & 0 & 1 & 10 & 2.938 & 3 \\
+\texttt{Bathroom} & Float & 34 & 1 & 8 & 1.538 & 1 \\
+\texttt{Car} & Float & 62 & 0 & 10 & 1.61 & 2 \\
+\texttt{Distance} & Float & 0 & 0 & 48.1 & 10.14 & 9.2 \\
+\texttt{Lattitude} & Float & 0 & -38.18 & -37.41 & -37.81 & -37.8 \\
+\texttt{Longtitude} & Float & 0 & 144.4 & 145.5 & 145 & 145 \\
+\texttt{Propertycount} & Float & 0 & 249 & 21,650 & 7454 & 6555 \\
+\texttt{SaleYear} & Integer & 0 & 2016 & 2017 & 2017 & 2017 \\
+\texttt{SaleMonth} & Integer & 0 & 1 & 12 & 7.052 & 7 \\
+\texttt{DaysSinceStart} & Integer & 0 & 0 & 604 & 366.9 & 401 \\
+\texttt{PropertyAge} & Float & 5377 & 0 & 167 & 51.7 & 47 \\
+\texttt{LogLandsize} & Float & 310 & 0 & 12.98 & 5.332 & 6.121 \\
+\texttt{LogBuildingArea} & Float & 6471 & 0.6931 & 7.354 & 4.826 & 4.844 \\
+\texttt{BathroomsPerRoom} & Float & 34 & 0.1667 & 2 & 0.5447 & 0.5 \\
+\texttt{BuildingArea\_\allowbreak{}missing} & Integer & 0 & 0 & 1 & 0.4765 & 0 \\
+\texttt{YearBuilt\_\allowbreak{}missing} & Integer & 0 & 0 & 1 & 0.3959 & 0 \\
+\texttt{Landsize\_\allowbreak{}missing} & Integer & 0 & 0 & 1 & 0.02283 & 0 \\
+\texttt{Car\_\allowbreak{}missing} & Integer & 0 & 0 & 1 & 0.004566 & 0 \\
+\texttt{Bathroom\_\allowbreak{}missing} & Integer & 0 & 0 & 1 & 0.002504 & 0 \\
+\texttt{Type\_\allowbreak{}h} & Integer & 0 & 0 & 1 & 0.6958 & 1 \\
+\texttt{Type} & Text & 0 & -- & -- & -- & -- \\
+\texttt{Type\_\allowbreak{}t} & Integer & 0 & 0 & 1 & 0.08203 & 0 \\
+\texttt{Type\_\allowbreak{}u} & Integer & 0 & 0 & 1 & 0.2222 & 0 \\
+\texttt{Region\_\allowbreak{}EasternMetropolitan} & Integer & 0 & 0 & 1 & 0.1083 & 0 \\
+\texttt{Region\_\allowbreak{}EasternVictoria} & Integer & 0 & 0 & 1 & 0.003903 & 0 \\
+\texttt{Region\_\allowbreak{}NorthernMetropolitan} & Integer & 0 & 0 & 1 & 0.2865 & 0 \\
+\texttt{Region\_\allowbreak{}NorthernVictoria} & Integer & 0 & 0 & 1 & 0.003019 & 0 \\
+\texttt{Region\_\allowbreak{}SouthEasternMetropolitan} & Integer & 0 & 0 & 1 & 0.03314 & 0 \\
+\texttt{Region\_\allowbreak{}SouthernMetropolitan} & Integer & 0 & 0 & 1 & 0.3457 & 0 \\
+\texttt{Region\_\allowbreak{}WesternMetropolitan} & Integer & 0 & 0 & 1 & 0.2171 & 0 \\
+\texttt{Region\_\allowbreak{}WesternVictoria} & Integer & 0 & 0 & 1 & 0.002356 & 0 \\
+\texttt{Price} & Float & 0 & 85,000 & 9,000,000 & 1,075,684 & 903,000 \\
+\texttt{LogPrice} & Float & 0 & 11.35 & 16.01 & 13.75 & 13.71 \\
+\texttt{Regionname} & Text & 0 & -- & -- & -- & -- \\
+\texttt{Suburb} & Text & 0 & -- & -- & -- & -- \\
+\texttt{CouncilArea} & Text & 0 & -- & -- & -- & -- \\
+\bottomrule
+\end{longtable}}
+
+\section{Software environment}\label{app:environment}
+Python 3.12.15 on macOS-27.2.1-arm64-arm-64bit, with these imported packages:
+\begin{multicols}{3}\footnotesize
+appnope \hfill 1.0.0\\
+cloudpickle \hfill 3.1.3\\
+comm \hfill 0.2.3\\
+cycler \hfill 0.12.1\\
+debugpy \hfill 1.8.22\\
+fonttools \hfill 4.69.1\\
+ipykernel \hfill 7.4.0\\
+ipython \hfill 9.17.1\\
+isodate \hfill 0.7.2\\
+jupyter\_client \hfill 8.10.0\\
+jupyter\_core \hfill 5.9.1\\
+kiwisolver \hfill 1.5.1\\
+matplotlib \hfill 3.11.2\\
+matplotlib-inline \hfill 0.2.2\\
+numpy \hfill 2.5.4\\
+packaging \hfill 26.3\\
+pandas \hfill 2.3.3\\
+pillow \hfill 13.0.0\\
+platformdirs \hfill 4.13.5\\
+psutil \hfill 7.2.2\\
+pyarrow \hfill 26.0.0\\
+Pygments \hfill 2.21.0\\
+pyparsing \hfill 3.3.3\\
+python-dateutil \hfill 2.9.0.post0\\
+pytz \hfill 2026.6\\
+pyzmq \hfill 27.2.0\\
+rdflib \hfill 6.2.0\\
+setuptools \hfill 65.4.0\\
+six \hfill 1.17.0\\
+SPARQLWrapper \hfill 2.0.0\\
+starvers \hfill 0.8.5\\
+tornado \hfill 6.5.10\\
+traitlets \hfill 5.16.1\\
+typing\_extensions \hfill 4.16.0\\
+\end{multicols}
+\section{Provenance files}\label{app:files}
+The traces this report was made from, in \texttt{provenance/\allowbreak{}b04adfbf39f0}.
+{\small
+\begin{longtable}{@{}lr@{}}
+\toprule
+\textbf{File} & \textbf{Bytes} \\
+\midrule
+\endhead
+\texttt{01\_\allowbreak{}dataIngestion.\allowbreak{}trace.\allowbreak{}ttl} & 29,416 \\
+\texttt{02\_\allowbreak{}dataCleaning.\allowbreak{}trace.\allowbreak{}ttl} & 25,593 \\
+\texttt{03\_\allowbreak{}featureEngineering.\allowbreak{}trace.\allowbreak{}ttl} & 64,749 \\
+\texttt{compile\_\allowbreak{}results.\allowbreak{}trace.\allowbreak{}ttl} & 1113 \\
+\texttt{data\_\allowbreak{}collection.\allowbreak{}trace.\allowbreak{}ttl} & 5910 \\
+\texttt{execution\_\allowbreak{}bundle.\allowbreak{}ttl} & 131,528 \\
+\bottomrule
+\end{longtable}}
+
+\end{document}
