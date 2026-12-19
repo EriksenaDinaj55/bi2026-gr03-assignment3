@@ -1,0 +1,4078 @@
+@prefix beam: <http://w3id.org/beam/core#> .
+@prefix bi: <http://w3id.org/beam/ext-bi#> .
+@prefix cr: <http://mlcommons.org/croissant/> .
+@prefix dqv: <http://www.w3.org/ns/dqv#> .
+@prefix mls: <http://www.w3.org/ns/mls#> .
+@prefix pplan: <http://purl.org/net/p-plan#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix res: <http://tuwien.ac.at/194-01/bi2026/gr003/> .
+@prefix sc: <https://schema.org/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+res:exec_8279955de32e_04_dataSplitting
+    a prov:Activity, pplan:Activity ;
+    rdfs:label "Data Splitting"@en ;
+    pplan:correspondsToStep res:dataSplitting ;
+    prov:startedAtTime "2026-12-19T22:34:50+01:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-19T22:35:00+01:00"^^xsd:dateTime ;
+    beam:cpuSeconds "2.75"^^xsd:decimal ;
+    prov:used res:exec_8279955de32e_preparedData ;
+    prov:wasAssociatedWith res:student_a, res:exec_8279955de32e_environment ;
+    rdfs:comment "phase: data_preparation; status: ok"@en ;
+    rdfs:comment "4c Reproducible split: 60% train (8148 rows) / 20% validation (2716 rows) / 20% held-out test (2716 rows) from all 13580 prepared_data rows via two-stage scikit-learn train_test_split with fixed random_state=42. Retraining on train + validation in 4g yields a standard 80% / 20% train-test ratio."@en ;
+    rdfs:comment "4c Stratification and dependencies: Stratified on Regionname (8 levels) because regional Victoria groups are tiny (32-53 rows); stratification preserves exact regional shares and guarantees at least 6 test rows in the smallest region for subgroup fairness evaluation (Max Regional MAE Gap). Temporal check: sales span 2016-01-28 to 2017-09-23 (DaysSinceStart 0-604); a purely chronological split was considered but not chosen because sparse regional Victoria groups would have too few test records. Market drift over time is instead documented for deployment monitoring, and test_data stays strictly untouched."@en ;
+    sc:keywords "modeling, data-splitting, stratified-split, reproducibility" .
+
+res:exec_8279955de32e_testData
+    a prov:Entity, pplan:Entity, sc:Dataset ;
+    pplan:correspondsToVariable res:testData ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting ;
+    prov:wasDerivedFrom res:exec_8279955de32e_preparedData ;
+    prov:generatedAtTime "2026-12-19T22:35:00+01:00"^^xsd:dateTime ;
+    cr:recordSet res:exec_8279955de32e_testData_records ;
+    sc:sha256 "fe1aad26281093e045f231faae9285a7f9e3396aedb237be55b45c765b5aafdf" ;
+    sc:description "Stratified 20% held-out test split (2,716 rows, random_state=42, stratified by Regionname), untouched during modeling." ;
+    prov:wasAttributedTo res:student_a .
+
+res:exec_8279955de32e_testData_records
+    a cr:RecordSet ;
+    cr:field res:exec_8279955de32e_testData_field_Rooms, res:exec_8279955de32e_testData_field_Bathroom, res:exec_8279955de32e_testData_field_Car, res:exec_8279955de32e_testData_field_Distance, res:exec_8279955de32e_testData_field_Lattitude, res:exec_8279955de32e_testData_field_Longtitude, res:exec_8279955de32e_testData_field_Propertycount, res:exec_8279955de32e_testData_field_SaleYear, res:exec_8279955de32e_testData_field_SaleMonth, res:exec_8279955de32e_testData_field_DaysSinceStart, res:exec_8279955de32e_testData_field_PropertyAge, res:exec_8279955de32e_testData_field_LogLandsize, res:exec_8279955de32e_testData_field_LogBuildingArea, res:exec_8279955de32e_testData_field_BathroomsPerRoom, res:exec_8279955de32e_testData_field_BuildingArea_missing, res:exec_8279955de32e_testData_field_YearBuilt_missing, res:exec_8279955de32e_testData_field_Landsize_missing, res:exec_8279955de32e_testData_field_Car_missing, res:exec_8279955de32e_testData_field_Bathroom_missing, res:exec_8279955de32e_testData_field_Type_h, res:exec_8279955de32e_testData_field_Type_t, res:exec_8279955de32e_testData_field_Type_u, res:exec_8279955de32e_testData_field_Region_EasternMetropolitan, res:exec_8279955de32e_testData_field_Region_EasternVictoria, res:exec_8279955de32e_testData_field_Region_NorthernMetropolitan, res:exec_8279955de32e_testData_field_Region_NorthernVictoria, res:exec_8279955de32e_testData_field_Region_SouthEasternMetropolitan, res:exec_8279955de32e_testData_field_Region_SouthernMetropolitan, res:exec_8279955de32e_testData_field_Region_WesternMetropolitan, res:exec_8279955de32e_testData_field_Region_WesternVictoria, res:exec_8279955de32e_testData_field_Price, res:exec_8279955de32e_testData_field_LogPrice, res:exec_8279955de32e_testData_field_Regionname, res:exec_8279955de32e_testData_field_Type, res:exec_8279955de32e_testData_field_Suburb, res:exec_8279955de32e_testData_field_CouncilArea .
+
+res:exec_8279955de32e_testData_records_rowCount
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_records ;
+    dqv:isMeasurementOf beam:rowCount ;
+    dqv:value "2716"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Rooms
+    a cr:Field ;
+    sc:name "Rooms" ;
+    cr:dataType sc:Integer .
+
+res:exec_8279955de32e_testData_field_Rooms_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Rooms ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Rooms_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Rooms ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Rooms_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Rooms ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "10"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Rooms_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Rooms ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "2.944035346097202"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Rooms_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Rooms ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "3.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Bathroom
+    a cr:Field ;
+    sc:name "Bathroom" ;
+    cr:dataType sc:Float .
+
+res:exec_8279955de32e_testData_field_Bathroom_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Bathroom ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "6"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Bathroom_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Bathroom ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "1.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Bathroom_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Bathroom ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "7.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Bathroom_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Bathroom ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "1.5487084870848709"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Bathroom_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Bathroom ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "1.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Car
+    a cr:Field ;
+    sc:name "Car" ;
+    cr:dataType sc:Float .
+
+res:exec_8279955de32e_testData_field_Car_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Car ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "8"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Car_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Car ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Car_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Car ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "9.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Car_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Car ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "1.6081979320531758"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Car_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Car ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "2.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Distance
+    a cr:Field ;
+    sc:name "Distance" ;
+    cr:dataType sc:Float .
+
+res:exec_8279955de32e_testData_field_Distance_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Distance ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Distance_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Distance ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Distance_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Distance ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "47.4"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Distance_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Distance ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "10.243446244477171"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Distance_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Distance ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "9.2"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Lattitude
+    a cr:Field ;
+    sc:name "Lattitude" ;
+    cr:dataType sc:Float .
+
+res:exec_8279955de32e_testData_field_Lattitude_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Lattitude ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Lattitude_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Lattitude ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "-38.16802"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Lattitude_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Lattitude ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "-37.40853"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Lattitude_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Lattitude ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "-37.8085721539028"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Lattitude_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Lattitude ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "-37.8012"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Longtitude
+    a cr:Field ;
+    sc:name "Longtitude" ;
+    cr:dataType sc:Float .
+
+res:exec_8279955de32e_testData_field_Longtitude_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Longtitude ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Longtitude_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Longtitude ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "144.56775"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Longtitude_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Longtitude ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "145.47052"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Longtitude_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Longtitude ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "144.99636073637703"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Longtitude_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Longtitude ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "144.9999"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Propertycount
+    a cr:Field ;
+    sc:name "Propertycount" ;
+    cr:dataType sc:Float .
+
+res:exec_8279955de32e_testData_field_Propertycount_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Propertycount ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Propertycount_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Propertycount ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "389.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Propertycount_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Propertycount ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "21650.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Propertycount_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Propertycount ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "7371.890648011782"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Propertycount_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Propertycount ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "6543.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_SaleYear
+    a cr:Field ;
+    sc:name "SaleYear" ;
+    cr:dataType sc:Integer .
+
+res:exec_8279955de32e_testData_field_SaleYear_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_SaleYear ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_SaleYear_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_SaleYear ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "2016"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_SaleYear_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_SaleYear ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "2017"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_SaleYear_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_SaleYear ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "2016.5331369661267"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_SaleYear_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_SaleYear ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "2017.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_SaleMonth
+    a cr:Field ;
+    sc:name "SaleMonth" ;
+    cr:dataType sc:Integer .
+
+res:exec_8279955de32e_testData_field_SaleMonth_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_SaleMonth ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_SaleMonth_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_SaleMonth ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "2"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_SaleMonth_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_SaleMonth ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "12"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_SaleMonth_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_SaleMonth ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "7.124447717231222"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_SaleMonth_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_SaleMonth ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "7.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_DaysSinceStart
+    a cr:Field ;
+    sc:name "DaysSinceStart" ;
+    cr:dataType sc:Integer .
+
+res:exec_8279955de32e_testData_field_DaysSinceStart_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_DaysSinceStart ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_DaysSinceStart_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_DaysSinceStart ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "7"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_DaysSinceStart_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_DaysSinceStart ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "604"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_DaysSinceStart_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_DaysSinceStart ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "368.81885125184095"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_DaysSinceStart_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_DaysSinceStart ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "401.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_PropertyAge
+    a cr:Field ;
+    sc:name "PropertyAge" ;
+    cr:dataType sc:Float .
+
+res:exec_8279955de32e_testData_field_PropertyAge_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_PropertyAge ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "1038"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_PropertyAge_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_PropertyAge ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_PropertyAge_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_PropertyAge ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "160.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_PropertyAge_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_PropertyAge ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "50.43504171632896"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_PropertyAge_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_PropertyAge ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "47.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_LogLandsize
+    a cr:Field ;
+    sc:name "LogLandsize" ;
+    cr:dataType sc:Float .
+
+res:exec_8279955de32e_testData_field_LogLandsize_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_LogLandsize ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "67"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_LogLandsize_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_LogLandsize ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_LogLandsize_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_LogLandsize ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "12.978527648416938"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_LogLandsize_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_LogLandsize ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "5.329359450200566"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_LogLandsize_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_LogLandsize ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "6.118097198041348"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_LogBuildingArea
+    a cr:Field ;
+    sc:name "LogBuildingArea" ;
+    cr:dataType sc:Float .
+
+res:exec_8279955de32e_testData_field_LogBuildingArea_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_LogBuildingArea ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "1265"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_LogBuildingArea_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_LogBuildingArea ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0.6931471805599453"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_LogBuildingArea_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_LogBuildingArea ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "6.675823221634848"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_LogBuildingArea_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_LogBuildingArea ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "4.829575450053563"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_LogBuildingArea_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_LogBuildingArea ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "4.836281906951478"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_BathroomsPerRoom
+    a cr:Field ;
+    sc:name "BathroomsPerRoom" ;
+    cr:dataType sc:Float .
+
+res:exec_8279955de32e_testData_field_BathroomsPerRoom_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_BathroomsPerRoom ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "6"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_BathroomsPerRoom_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_BathroomsPerRoom ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0.16666666666666666"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_BathroomsPerRoom_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_BathroomsPerRoom ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "2.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_BathroomsPerRoom_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_BathroomsPerRoom ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.545882094535231"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_BathroomsPerRoom_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_BathroomsPerRoom ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "0.5"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_BuildingArea_missing
+    a cr:Field ;
+    sc:name "BuildingArea_missing" ;
+    cr:dataType sc:Integer .
+
+res:exec_8279955de32e_testData_field_BuildingArea_missing_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_BuildingArea_missing ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_BuildingArea_missing_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_BuildingArea_missing ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_BuildingArea_missing_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_BuildingArea_missing ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_BuildingArea_missing_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_BuildingArea_missing ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.46575846833578793"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_BuildingArea_missing_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_BuildingArea_missing ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_YearBuilt_missing
+    a cr:Field ;
+    sc:name "YearBuilt_missing" ;
+    cr:dataType sc:Integer .
+
+res:exec_8279955de32e_testData_field_YearBuilt_missing_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_YearBuilt_missing ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_YearBuilt_missing_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_YearBuilt_missing ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_YearBuilt_missing_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_YearBuilt_missing ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_YearBuilt_missing_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_YearBuilt_missing ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.38217967599410896"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_YearBuilt_missing_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_YearBuilt_missing ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Landsize_missing
+    a cr:Field ;
+    sc:name "Landsize_missing" ;
+    cr:dataType sc:Integer .
+
+res:exec_8279955de32e_testData_field_Landsize_missing_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Landsize_missing ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Landsize_missing_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Landsize_missing ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Landsize_missing_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Landsize_missing ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Landsize_missing_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Landsize_missing ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.02466863033873343"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Landsize_missing_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Landsize_missing ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Car_missing
+    a cr:Field ;
+    sc:name "Car_missing" ;
+    cr:dataType sc:Integer .
+
+res:exec_8279955de32e_testData_field_Car_missing_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Car_missing ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Car_missing_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Car_missing ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Car_missing_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Car_missing ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Car_missing_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Car_missing ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.0029455081001472753"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Car_missing_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Car_missing ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Bathroom_missing
+    a cr:Field ;
+    sc:name "Bathroom_missing" ;
+    cr:dataType sc:Integer .
+
+res:exec_8279955de32e_testData_field_Bathroom_missing_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Bathroom_missing ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Bathroom_missing_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Bathroom_missing ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Bathroom_missing_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Bathroom_missing ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Bathroom_missing_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Bathroom_missing ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.0022091310751104565"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Bathroom_missing_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Bathroom_missing ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Type_h
+    a cr:Field ;
+    sc:name "Type_h" ;
+    cr:dataType sc:Integer .
+
+res:exec_8279955de32e_testData_field_Type_h_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Type_h ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Type_h_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Type_h ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Type_h_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Type_h ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Type_h_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Type_h ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.6929307805596465"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Type_h_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Type_h ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "1.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Type_t
+    a cr:Field ;
+    sc:name "Type_t" ;
+    cr:dataType sc:Integer .
+
+res:exec_8279955de32e_testData_field_Type_t_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Type_t ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Type_t_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Type_t ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Type_t_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Type_t ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Type_t_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Type_t ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.08836524300441827"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Type_t_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Type_t ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Type_u
+    a cr:Field ;
+    sc:name "Type_u" ;
+    cr:dataType sc:Integer .
+
+res:exec_8279955de32e_testData_field_Type_u_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Type_u ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Type_u_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Type_u ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Type_u_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Type_u ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Type_u_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Type_u ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.2187039764359352"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Type_u_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Type_u ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Region_EasternMetropolitan
+    a cr:Field ;
+    sc:name "Region_EasternMetropolitan" ;
+    cr:dataType sc:Integer .
+
+res:exec_8279955de32e_testData_field_Region_EasternMetropolitan_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Region_EasternMetropolitan ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Region_EasternMetropolitan_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Region_EasternMetropolitan ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Region_EasternMetropolitan_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Region_EasternMetropolitan ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Region_EasternMetropolitan_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Region_EasternMetropolitan ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.10824742268041238"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Region_EasternMetropolitan_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Region_EasternMetropolitan ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Region_EasternVictoria
+    a cr:Field ;
+    sc:name "Region_EasternVictoria" ;
+    cr:dataType sc:Integer .
+
+res:exec_8279955de32e_testData_field_Region_EasternVictoria_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Region_EasternVictoria ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Region_EasternVictoria_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Region_EasternVictoria ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Region_EasternVictoria_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Region_EasternVictoria ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Region_EasternVictoria_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Region_EasternVictoria ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.004050073637702504"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Region_EasternVictoria_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Region_EasternVictoria ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Region_NorthernMetropolitan
+    a cr:Field ;
+    sc:name "Region_NorthernMetropolitan" ;
+    cr:dataType sc:Integer .
+
+res:exec_8279955de32e_testData_field_Region_NorthernMetropolitan_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Region_NorthernMetropolitan ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Region_NorthernMetropolitan_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Region_NorthernMetropolitan ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Region_NorthernMetropolitan_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Region_NorthernMetropolitan ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Region_NorthernMetropolitan_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Region_NorthernMetropolitan ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.2864506627393225"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Region_NorthernMetropolitan_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Region_NorthernMetropolitan ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Region_NorthernVictoria
+    a cr:Field ;
+    sc:name "Region_NorthernVictoria" ;
+    cr:dataType sc:Integer .
+
+res:exec_8279955de32e_testData_field_Region_NorthernVictoria_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Region_NorthernVictoria ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Region_NorthernVictoria_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Region_NorthernVictoria ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Region_NorthernVictoria_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Region_NorthernVictoria ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Region_NorthernVictoria_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Region_NorthernVictoria ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.0029455081001472753"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Region_NorthernVictoria_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Region_NorthernVictoria ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Region_SouthEasternMetropolitan
+    a cr:Field ;
+    sc:name "Region_SouthEasternMetropolitan" ;
+    cr:dataType sc:Integer .
+
+res:exec_8279955de32e_testData_field_Region_SouthEasternMetropolitan_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Region_SouthEasternMetropolitan ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Region_SouthEasternMetropolitan_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Region_SouthEasternMetropolitan ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Region_SouthEasternMetropolitan_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Region_SouthEasternMetropolitan ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Region_SouthEasternMetropolitan_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Region_SouthEasternMetropolitan ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.03313696612665685"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Region_SouthEasternMetropolitan_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Region_SouthEasternMetropolitan ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Region_SouthernMetropolitan
+    a cr:Field ;
+    sc:name "Region_SouthernMetropolitan" ;
+    cr:dataType sc:Integer .
+
+res:exec_8279955de32e_testData_field_Region_SouthernMetropolitan_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Region_SouthernMetropolitan ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Region_SouthernMetropolitan_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Region_SouthernMetropolitan ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Region_SouthernMetropolitan_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Region_SouthernMetropolitan ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Region_SouthernMetropolitan_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Region_SouthernMetropolitan ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.34572901325478644"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Region_SouthernMetropolitan_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Region_SouthernMetropolitan ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Region_WesternMetropolitan
+    a cr:Field ;
+    sc:name "Region_WesternMetropolitan" ;
+    cr:dataType sc:Integer .
+
+res:exec_8279955de32e_testData_field_Region_WesternMetropolitan_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Region_WesternMetropolitan ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Region_WesternMetropolitan_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Region_WesternMetropolitan ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Region_WesternMetropolitan_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Region_WesternMetropolitan ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Region_WesternMetropolitan_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Region_WesternMetropolitan ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.21723122238586157"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Region_WesternMetropolitan_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Region_WesternMetropolitan ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Region_WesternVictoria
+    a cr:Field ;
+    sc:name "Region_WesternVictoria" ;
+    cr:dataType sc:Integer .
+
+res:exec_8279955de32e_testData_field_Region_WesternVictoria_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Region_WesternVictoria ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Region_WesternVictoria_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Region_WesternVictoria ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Region_WesternVictoria_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Region_WesternVictoria ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Region_WesternVictoria_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Region_WesternVictoria ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.0022091310751104565"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Region_WesternVictoria_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Region_WesternVictoria ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Price
+    a cr:Field ;
+    sc:name "Price" ;
+    cr:dataType sc:Float .
+
+res:exec_8279955de32e_testData_field_Price_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Price ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Price_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Price ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "210000.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Price_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Price ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "9000000.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Price_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Price ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "1073282.9966863033"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Price_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Price ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "905000.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_LogPrice
+    a cr:Field ;
+    sc:name "LogPrice" ;
+    cr:dataType sc:Float .
+
+res:exec_8279955de32e_testData_field_LogPrice_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_LogPrice ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_LogPrice_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_LogPrice ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "12.25486757159303"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_LogPrice_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_LogPrice ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "16.012735246411598"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_LogPrice_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_LogPrice ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "13.7463482189739"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_LogPrice_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_LogPrice ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "13.715691327653829"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Regionname
+    a cr:Field ;
+    sc:name "Regionname" ;
+    cr:dataType sc:Text .
+
+res:exec_8279955de32e_testData_field_Regionname_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Regionname ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Type
+    a cr:Field ;
+    sc:name "Type" ;
+    cr:dataType sc:Text .
+
+res:exec_8279955de32e_testData_field_Type_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Type ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_Suburb
+    a cr:Field ;
+    sc:name "Suburb" ;
+    cr:dataType sc:Text .
+
+res:exec_8279955de32e_testData_field_Suburb_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_Suburb ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_testData_field_CouncilArea
+    a cr:Field ;
+    sc:name "CouncilArea" ;
+    cr:dataType sc:Text .
+
+res:exec_8279955de32e_testData_field_CouncilArea_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_testData_field_CouncilArea ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData
+    a prov:Entity, pplan:Entity, sc:Dataset ;
+    pplan:correspondsToVariable res:trainData ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting ;
+    prov:wasDerivedFrom res:exec_8279955de32e_preparedData ;
+    prov:generatedAtTime "2026-12-19T22:35:00+01:00"^^xsd:dateTime ;
+    cr:recordSet res:exec_8279955de32e_trainData_records ;
+    sc:sha256 "b4ab70526372e106aba1f4830abe9c954d18214d9c8a6361fbc0d6e67468eb9e" ;
+    sc:description "Stratified 60% training split (8,148 rows, random_state=42, stratified by Regionname)." ;
+    prov:wasAttributedTo res:student_a .
+
+res:exec_8279955de32e_trainData_records
+    a cr:RecordSet ;
+    cr:field res:exec_8279955de32e_trainData_field_Rooms, res:exec_8279955de32e_trainData_field_Bathroom, res:exec_8279955de32e_trainData_field_Car, res:exec_8279955de32e_trainData_field_Distance, res:exec_8279955de32e_trainData_field_Lattitude, res:exec_8279955de32e_trainData_field_Longtitude, res:exec_8279955de32e_trainData_field_Propertycount, res:exec_8279955de32e_trainData_field_SaleYear, res:exec_8279955de32e_trainData_field_SaleMonth, res:exec_8279955de32e_trainData_field_DaysSinceStart, res:exec_8279955de32e_trainData_field_PropertyAge, res:exec_8279955de32e_trainData_field_LogLandsize, res:exec_8279955de32e_trainData_field_LogBuildingArea, res:exec_8279955de32e_trainData_field_BathroomsPerRoom, res:exec_8279955de32e_trainData_field_BuildingArea_missing, res:exec_8279955de32e_trainData_field_YearBuilt_missing, res:exec_8279955de32e_trainData_field_Landsize_missing, res:exec_8279955de32e_trainData_field_Car_missing, res:exec_8279955de32e_trainData_field_Bathroom_missing, res:exec_8279955de32e_trainData_field_Type_h, res:exec_8279955de32e_trainData_field_Type_t, res:exec_8279955de32e_trainData_field_Type_u, res:exec_8279955de32e_trainData_field_Region_EasternMetropolitan, res:exec_8279955de32e_trainData_field_Region_EasternVictoria, res:exec_8279955de32e_trainData_field_Region_NorthernMetropolitan, res:exec_8279955de32e_trainData_field_Region_NorthernVictoria, res:exec_8279955de32e_trainData_field_Region_SouthEasternMetropolitan, res:exec_8279955de32e_trainData_field_Region_SouthernMetropolitan, res:exec_8279955de32e_trainData_field_Region_WesternMetropolitan, res:exec_8279955de32e_trainData_field_Region_WesternVictoria, res:exec_8279955de32e_trainData_field_Price, res:exec_8279955de32e_trainData_field_LogPrice, res:exec_8279955de32e_trainData_field_Regionname, res:exec_8279955de32e_trainData_field_Type, res:exec_8279955de32e_trainData_field_Suburb, res:exec_8279955de32e_trainData_field_CouncilArea .
+
+res:exec_8279955de32e_trainData_records_rowCount
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_records ;
+    dqv:isMeasurementOf beam:rowCount ;
+    dqv:value "8148"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Rooms
+    a cr:Field ;
+    sc:name "Rooms" ;
+    cr:dataType sc:Integer .
+
+res:exec_8279955de32e_trainData_field_Rooms_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Rooms ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Rooms_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Rooms ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Rooms_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Rooms ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "8"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Rooms_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Rooms ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "2.9398625429553267"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Rooms_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Rooms ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "3.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Bathroom
+    a cr:Field ;
+    sc:name "Bathroom" ;
+    cr:dataType sc:Float .
+
+res:exec_8279955de32e_trainData_field_Bathroom_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Bathroom ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "24"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Bathroom_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Bathroom ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "1.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Bathroom_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Bathroom ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "8.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Bathroom_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Bathroom ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "1.5379123584441161"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Bathroom_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Bathroom ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "1.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Car
+    a cr:Field ;
+    sc:name "Car" ;
+    cr:dataType sc:Float .
+
+res:exec_8279955de32e_trainData_field_Car_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Car ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "41"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Car_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Car ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Car_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Car ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "10.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Car_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Car ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "1.6115702479338843"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Car_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Car ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "2.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Distance
+    a cr:Field ;
+    sc:name "Distance" ;
+    cr:dataType sc:Float .
+
+res:exec_8279955de32e_trainData_field_Distance_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Distance ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Distance_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Distance ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Distance_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Distance ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "48.1"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Distance_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Distance ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "10.124067255768287"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Distance_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Distance ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "9.350000000000001"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Lattitude
+    a cr:Field ;
+    sc:name "Lattitude" ;
+    cr:dataType sc:Float .
+
+res:exec_8279955de32e_trainData_field_Lattitude_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Lattitude ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Lattitude_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Lattitude ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "-38.18255"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Lattitude_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Lattitude ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "-37.45392"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Lattitude_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Lattitude ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "-37.80948267182131"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Lattitude_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Lattitude ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "-37.802585"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Longtitude
+    a cr:Field ;
+    sc:name "Longtitude" ;
+    cr:dataType sc:Float .
+
+res:exec_8279955de32e_trainData_field_Longtitude_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Longtitude ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Longtitude_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Longtitude ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "144.43181"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Longtitude_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Longtitude ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "145.4453"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Longtitude_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Longtitude ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "144.9943690770741"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Longtitude_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Longtitude ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "144.999885"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Propertycount
+    a cr:Field ;
+    sc:name "Propertycount" ;
+    cr:dataType sc:Float .
+
+res:exec_8279955de32e_trainData_field_Propertycount_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Propertycount ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Propertycount_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Propertycount ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "249.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Propertycount_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Propertycount ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "21650.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Propertycount_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Propertycount ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "7480.179798723613"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Propertycount_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Propertycount ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "6567.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_SaleYear
+    a cr:Field ;
+    sc:name "SaleYear" ;
+    cr:dataType sc:Integer .
+
+res:exec_8279955de32e_trainData_field_SaleYear_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_SaleYear ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_SaleYear_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_SaleYear ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "2016"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_SaleYear_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_SaleYear ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "2017"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_SaleYear_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_SaleYear ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "2016.5309278350514"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_SaleYear_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_SaleYear ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "2017.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_SaleMonth
+    a cr:Field ;
+    sc:name "SaleMonth" ;
+    cr:dataType sc:Integer .
+
+res:exec_8279955de32e_trainData_field_SaleMonth_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_SaleMonth ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_SaleMonth_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_SaleMonth ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_SaleMonth_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_SaleMonth ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "12"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_SaleMonth_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_SaleMonth ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "7.024914089347079"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_SaleMonth_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_SaleMonth ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "7.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_DaysSinceStart
+    a cr:Field ;
+    sc:name "DaysSinceStart" ;
+    cr:dataType sc:Integer .
+
+res:exec_8279955de32e_trainData_field_DaysSinceStart_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_DaysSinceStart ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_DaysSinceStart_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_DaysSinceStart ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_DaysSinceStart_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_DaysSinceStart ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "604"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_DaysSinceStart_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_DaysSinceStart ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "365.16310751104567"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_DaysSinceStart_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_DaysSinceStart ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "394.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_PropertyAge
+    a cr:Field ;
+    sc:name "PropertyAge" ;
+    cr:dataType sc:Float .
+
+res:exec_8279955de32e_trainData_field_PropertyAge_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_PropertyAge ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "3250"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_PropertyAge_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_PropertyAge ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_PropertyAge_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_PropertyAge ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "167.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_PropertyAge_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_PropertyAge ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "52.3681094324214"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_PropertyAge_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_PropertyAge ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "47.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_LogLandsize
+    a cr:Field ;
+    sc:name "LogLandsize" ;
+    cr:dataType sc:Float .
+
+res:exec_8279955de32e_trainData_field_LogLandsize_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_LogLandsize ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "181"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_LogLandsize_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_LogLandsize ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_LogLandsize_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_LogLandsize ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "10.703266939811954"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_LogLandsize_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_LogLandsize ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "5.327662703220512"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_LogLandsize_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_LogLandsize ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "6.113682179832232"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_LogBuildingArea
+    a cr:Field ;
+    sc:name "LogBuildingArea" ;
+    cr:dataType sc:Float .
+
+res:exec_8279955de32e_trainData_field_LogBuildingArea_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_LogBuildingArea ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "3910"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_LogBuildingArea_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_LogBuildingArea ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0.6931471805599453"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_LogBuildingArea_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_LogBuildingArea ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "6.948897222313312"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_LogBuildingArea_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_LogBuildingArea ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "4.8299078849923545"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_LogBuildingArea_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_LogBuildingArea ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "4.844187086458591"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_BathroomsPerRoom
+    a cr:Field ;
+    sc:name "BathroomsPerRoom" ;
+    cr:dataType sc:Float .
+
+res:exec_8279955de32e_trainData_field_BathroomsPerRoom_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_BathroomsPerRoom ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "24"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_BathroomsPerRoom_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_BathroomsPerRoom ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0.16666666666666666"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_BathroomsPerRoom_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_BathroomsPerRoom ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "2.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_BathroomsPerRoom_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_BathroomsPerRoom ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.5445739841973225"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_BathroomsPerRoom_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_BathroomsPerRoom ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "0.5"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_BuildingArea_missing
+    a cr:Field ;
+    sc:name "BuildingArea_missing" ;
+    cr:dataType sc:Integer .
+
+res:exec_8279955de32e_trainData_field_BuildingArea_missing_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_BuildingArea_missing ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_BuildingArea_missing_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_BuildingArea_missing ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_BuildingArea_missing_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_BuildingArea_missing ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_BuildingArea_missing_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_BuildingArea_missing ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.4798723613156603"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_BuildingArea_missing_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_BuildingArea_missing ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_YearBuilt_missing
+    a cr:Field ;
+    sc:name "YearBuilt_missing" ;
+    cr:dataType sc:Integer .
+
+res:exec_8279955de32e_trainData_field_YearBuilt_missing_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_YearBuilt_missing ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_YearBuilt_missing_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_YearBuilt_missing ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_YearBuilt_missing_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_YearBuilt_missing ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_YearBuilt_missing_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_YearBuilt_missing ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.39887088856161024"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_YearBuilt_missing_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_YearBuilt_missing ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Landsize_missing
+    a cr:Field ;
+    sc:name "Landsize_missing" ;
+    cr:dataType sc:Integer .
+
+res:exec_8279955de32e_trainData_field_Landsize_missing_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Landsize_missing ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Landsize_missing_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Landsize_missing ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Landsize_missing_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Landsize_missing ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Landsize_missing_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Landsize_missing ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.02221404025527737"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Landsize_missing_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Landsize_missing ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Car_missing
+    a cr:Field ;
+    sc:name "Car_missing" ;
+    cr:dataType sc:Integer .
+
+res:exec_8279955de32e_trainData_field_Car_missing_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Car_missing ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Car_missing_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Car_missing ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Car_missing_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Car_missing ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Car_missing_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Car_missing ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.005031909671084929"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Car_missing_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Car_missing ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Bathroom_missing
+    a cr:Field ;
+    sc:name "Bathroom_missing" ;
+    cr:dataType sc:Integer .
+
+res:exec_8279955de32e_trainData_field_Bathroom_missing_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Bathroom_missing ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Bathroom_missing_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Bathroom_missing ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Bathroom_missing_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Bathroom_missing ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Bathroom_missing_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Bathroom_missing ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.0029455081001472753"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Bathroom_missing_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Bathroom_missing ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Type_h
+    a cr:Field ;
+    sc:name "Type_h" ;
+    cr:dataType sc:Integer .
+
+res:exec_8279955de32e_trainData_field_Type_h_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Type_h ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Type_h_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Type_h ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Type_h_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Type_h ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Type_h_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Type_h ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.6985763377515954"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Type_h_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Type_h ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "1.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Type_t
+    a cr:Field ;
+    sc:name "Type_t" ;
+    cr:dataType sc:Integer .
+
+res:exec_8279955de32e_trainData_field_Type_t_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Type_t ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Type_t_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Type_t ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Type_t_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Type_t ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Type_t_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Type_t ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.07879234167893961"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Type_t_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Type_t ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Type_u
+    a cr:Field ;
+    sc:name "Type_u" ;
+    cr:dataType sc:Integer .
+
+res:exec_8279955de32e_trainData_field_Type_u_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Type_u ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Type_u_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Type_u ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Type_u_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Type_u ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Type_u_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Type_u ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.22263132056946489"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Type_u_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Type_u ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Region_EasternMetropolitan
+    a cr:Field ;
+    sc:name "Region_EasternMetropolitan" ;
+    cr:dataType sc:Integer .
+
+res:exec_8279955de32e_trainData_field_Region_EasternMetropolitan_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Region_EasternMetropolitan ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Region_EasternMetropolitan_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Region_EasternMetropolitan ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Region_EasternMetropolitan_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Region_EasternMetropolitan ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Region_EasternMetropolitan_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Region_EasternMetropolitan ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.10837015218458518"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Region_EasternMetropolitan_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Region_EasternMetropolitan ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Region_EasternVictoria
+    a cr:Field ;
+    sc:name "Region_EasternVictoria" ;
+    cr:dataType sc:Integer .
+
+res:exec_8279955de32e_trainData_field_Region_EasternVictoria_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Region_EasternVictoria ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Region_EasternVictoria_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Region_EasternVictoria ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Region_EasternVictoria_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Region_EasternVictoria ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Region_EasternVictoria_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Region_EasternVictoria ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.0038046146293568973"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Region_EasternVictoria_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Region_EasternVictoria ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Region_NorthernMetropolitan
+    a cr:Field ;
+    sc:name "Region_NorthernMetropolitan" ;
+    cr:dataType sc:Integer .
+
+res:exec_8279955de32e_trainData_field_Region_NorthernMetropolitan_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Region_NorthernMetropolitan ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Region_NorthernMetropolitan_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Region_NorthernMetropolitan ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Region_NorthernMetropolitan_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Region_NorthernMetropolitan ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Region_NorthernMetropolitan_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Region_NorthernMetropolitan ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.2864506627393225"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Region_NorthernMetropolitan_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Region_NorthernMetropolitan ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Region_NorthernVictoria
+    a cr:Field ;
+    sc:name "Region_NorthernVictoria" ;
+    cr:dataType sc:Integer .
+
+res:exec_8279955de32e_trainData_field_Region_NorthernVictoria_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Region_NorthernVictoria ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Region_NorthernVictoria_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Region_NorthernVictoria ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Region_NorthernVictoria_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Region_NorthernVictoria ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Region_NorthernVictoria_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Region_NorthernVictoria ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.0030682376043200785"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Region_NorthernVictoria_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Region_NorthernVictoria ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Region_SouthEasternMetropolitan
+    a cr:Field ;
+    sc:name "Region_SouthEasternMetropolitan" ;
+    cr:dataType sc:Integer .
+
+res:exec_8279955de32e_trainData_field_Region_SouthEasternMetropolitan_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Region_SouthEasternMetropolitan ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Region_SouthEasternMetropolitan_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Region_SouthEasternMetropolitan ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Region_SouthEasternMetropolitan_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Region_SouthEasternMetropolitan ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Region_SouthEasternMetropolitan_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Region_SouthEasternMetropolitan ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.03313696612665685"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Region_SouthEasternMetropolitan_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Region_SouthEasternMetropolitan ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Region_SouthernMetropolitan
+    a cr:Field ;
+    sc:name "Region_SouthernMetropolitan" ;
+    cr:dataType sc:Integer .
+
+res:exec_8279955de32e_trainData_field_Region_SouthernMetropolitan_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Region_SouthernMetropolitan ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Region_SouthernMetropolitan_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Region_SouthernMetropolitan ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Region_SouthernMetropolitan_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Region_SouthernMetropolitan ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Region_SouthernMetropolitan_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Region_SouthernMetropolitan ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.34572901325478644"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Region_SouthernMetropolitan_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Region_SouthernMetropolitan ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Region_WesternMetropolitan
+    a cr:Field ;
+    sc:name "Region_WesternMetropolitan" ;
+    cr:dataType sc:Integer .
+
+res:exec_8279955de32e_trainData_field_Region_WesternMetropolitan_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Region_WesternMetropolitan ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Region_WesternMetropolitan_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Region_WesternMetropolitan ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Region_WesternMetropolitan_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Region_WesternMetropolitan ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Region_WesternMetropolitan_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Region_WesternMetropolitan ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.21710849288168876"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Region_WesternMetropolitan_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Region_WesternMetropolitan ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Region_WesternVictoria
+    a cr:Field ;
+    sc:name "Region_WesternVictoria" ;
+    cr:dataType sc:Integer .
+
+res:exec_8279955de32e_trainData_field_Region_WesternVictoria_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Region_WesternVictoria ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Region_WesternVictoria_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Region_WesternVictoria ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Region_WesternVictoria_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Region_WesternVictoria ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Region_WesternVictoria_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Region_WesternVictoria ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.0023318605792832597"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Region_WesternVictoria_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Region_WesternVictoria ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Price
+    a cr:Field ;
+    sc:name "Price" ;
+    cr:dataType sc:Float .
+
+res:exec_8279955de32e_trainData_field_Price_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Price ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Price_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Price ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "85000.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Price_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Price ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "8000000.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Price_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Price ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "1075121.340328915"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Price_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Price ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "903500.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_LogPrice
+    a cr:Field ;
+    sc:name "LogPrice" ;
+    cr:dataType sc:Float .
+
+res:exec_8279955de32e_trainData_field_LogPrice_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_LogPrice ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_LogPrice_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_LogPrice ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "11.350418300109132"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_LogPrice_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_LogPrice ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "15.894952224644102"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_LogPrice_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_LogPrice ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "13.744074202280405"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_LogPrice_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_LogPrice ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "13.714032342693308"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Regionname
+    a cr:Field ;
+    sc:name "Regionname" ;
+    cr:dataType sc:Text .
+
+res:exec_8279955de32e_trainData_field_Regionname_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Regionname ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Type
+    a cr:Field ;
+    sc:name "Type" ;
+    cr:dataType sc:Text .
+
+res:exec_8279955de32e_trainData_field_Type_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Type ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_Suburb
+    a cr:Field ;
+    sc:name "Suburb" ;
+    cr:dataType sc:Text .
+
+res:exec_8279955de32e_trainData_field_Suburb_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_Suburb ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_trainData_field_CouncilArea
+    a cr:Field ;
+    sc:name "CouncilArea" ;
+    cr:dataType sc:Text .
+
+res:exec_8279955de32e_trainData_field_CouncilArea_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_trainData_field_CouncilArea ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData
+    a prov:Entity, pplan:Entity, sc:Dataset ;
+    pplan:correspondsToVariable res:validationData ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting ;
+    prov:wasDerivedFrom res:exec_8279955de32e_preparedData ;
+    prov:generatedAtTime "2026-12-19T22:35:00+01:00"^^xsd:dateTime ;
+    cr:recordSet res:exec_8279955de32e_validationData_records ;
+    sc:sha256 "4428efb36bc0b738752e1c9d6a981d99b2d4d306beda20800cf9b15004b0c5d0" ;
+    sc:description "Stratified 20% validation split (2,716 rows, random_state=42, stratified by Regionname) used for hyperparameter tuning." ;
+    prov:wasAttributedTo res:student_a .
+
+res:exec_8279955de32e_validationData_records
+    a cr:RecordSet ;
+    cr:field res:exec_8279955de32e_validationData_field_Rooms, res:exec_8279955de32e_validationData_field_Bathroom, res:exec_8279955de32e_validationData_field_Car, res:exec_8279955de32e_validationData_field_Distance, res:exec_8279955de32e_validationData_field_Lattitude, res:exec_8279955de32e_validationData_field_Longtitude, res:exec_8279955de32e_validationData_field_Propertycount, res:exec_8279955de32e_validationData_field_SaleYear, res:exec_8279955de32e_validationData_field_SaleMonth, res:exec_8279955de32e_validationData_field_DaysSinceStart, res:exec_8279955de32e_validationData_field_PropertyAge, res:exec_8279955de32e_validationData_field_LogLandsize, res:exec_8279955de32e_validationData_field_LogBuildingArea, res:exec_8279955de32e_validationData_field_BathroomsPerRoom, res:exec_8279955de32e_validationData_field_BuildingArea_missing, res:exec_8279955de32e_validationData_field_YearBuilt_missing, res:exec_8279955de32e_validationData_field_Landsize_missing, res:exec_8279955de32e_validationData_field_Car_missing, res:exec_8279955de32e_validationData_field_Bathroom_missing, res:exec_8279955de32e_validationData_field_Type_h, res:exec_8279955de32e_validationData_field_Type_t, res:exec_8279955de32e_validationData_field_Type_u, res:exec_8279955de32e_validationData_field_Region_EasternMetropolitan, res:exec_8279955de32e_validationData_field_Region_EasternVictoria, res:exec_8279955de32e_validationData_field_Region_NorthernMetropolitan, res:exec_8279955de32e_validationData_field_Region_NorthernVictoria, res:exec_8279955de32e_validationData_field_Region_SouthEasternMetropolitan, res:exec_8279955de32e_validationData_field_Region_SouthernMetropolitan, res:exec_8279955de32e_validationData_field_Region_WesternMetropolitan, res:exec_8279955de32e_validationData_field_Region_WesternVictoria, res:exec_8279955de32e_validationData_field_Price, res:exec_8279955de32e_validationData_field_LogPrice, res:exec_8279955de32e_validationData_field_Regionname, res:exec_8279955de32e_validationData_field_Type, res:exec_8279955de32e_validationData_field_Suburb, res:exec_8279955de32e_validationData_field_CouncilArea .
+
+res:exec_8279955de32e_validationData_records_rowCount
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_records ;
+    dqv:isMeasurementOf beam:rowCount ;
+    dqv:value "2716"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Rooms
+    a cr:Field ;
+    sc:name "Rooms" ;
+    cr:dataType sc:Integer .
+
+res:exec_8279955de32e_validationData_field_Rooms_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Rooms ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Rooms_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Rooms ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Rooms_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Rooms ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "8"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Rooms_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Rooms ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "2.926362297496318"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Rooms_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Rooms ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "3.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Bathroom
+    a cr:Field ;
+    sc:name "Bathroom" ;
+    cr:dataType sc:Float .
+
+res:exec_8279955de32e_validationData_field_Bathroom_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Bathroom ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "4"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Bathroom_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Bathroom ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "1.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Bathroom_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Bathroom ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "7.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Bathroom_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Bathroom ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "1.528023598820059"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Bathroom_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Bathroom ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "1.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Car
+    a cr:Field ;
+    sc:name "Car" ;
+    cr:dataType sc:Float .
+
+res:exec_8279955de32e_validationData_field_Car_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Car ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "13"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Car_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Car ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Car_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Car ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "10.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Car_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Car ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "1.6074731779504254"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Car_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Car ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "2.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Distance
+    a cr:Field ;
+    sc:name "Distance" ;
+    cr:dataType sc:Float .
+
+res:exec_8279955de32e_validationData_field_Distance_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Distance ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Distance_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Distance ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Distance_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Distance ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "47.3"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Distance_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Distance ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "10.073232695139913"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Distance_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Distance ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "9.2"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Lattitude
+    a cr:Field ;
+    sc:name "Lattitude" ;
+    cr:dataType sc:Float .
+
+res:exec_8279955de32e_validationData_field_Lattitude_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Lattitude ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Lattitude_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Lattitude ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "-38.16492"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Lattitude_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Lattitude ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "-37.49642"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Lattitude_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Lattitude ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "-37.808993497790865"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Lattitude_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Lattitude ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "-37.80315"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Longtitude
+    a cr:Field ;
+    sc:name "Longtitude" ;
+    cr:dataType sc:Float .
+
+res:exec_8279955de32e_validationData_field_Longtitude_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Longtitude ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Longtitude_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Longtitude ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "144.56887"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Longtitude_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Longtitude ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "145.52635"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Longtitude_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Longtitude ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "144.9966129712813"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Longtitude_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Longtitude ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "145.0013"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Propertycount
+    a cr:Field ;
+    sc:name "Propertycount" ;
+    cr:dataType sc:Float .
+
+res:exec_8279955de32e_validationData_field_Propertycount_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Propertycount ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Propertycount_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Propertycount ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "394.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Propertycount_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Propertycount ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "21650.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Propertycount_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Propertycount ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "7459.656848306333"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Propertycount_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Propertycount ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "6543.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_SaleYear
+    a cr:Field ;
+    sc:name "SaleYear" ;
+    cr:dataType sc:Integer .
+
+res:exec_8279955de32e_validationData_field_SaleYear_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_SaleYear ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_SaleYear_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_SaleYear ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "2016"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_SaleYear_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_SaleYear ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "2017"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_SaleYear_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_SaleYear ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "2016.541237113402"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_SaleYear_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_SaleYear ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "2017.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_SaleMonth
+    a cr:Field ;
+    sc:name "SaleMonth" ;
+    cr:dataType sc:Integer .
+
+res:exec_8279955de32e_validationData_field_SaleMonth_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_SaleMonth ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_SaleMonth_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_SaleMonth ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "2"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_SaleMonth_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_SaleMonth ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "12"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_SaleMonth_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_SaleMonth ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "7.062223858615611"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_SaleMonth_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_SaleMonth ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "7.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_DaysSinceStart
+    a cr:Field ;
+    sc:name "DaysSinceStart" ;
+    cr:dataType sc:Integer .
+
+res:exec_8279955de32e_validationData_field_DaysSinceStart_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_DaysSinceStart ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_DaysSinceStart_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_DaysSinceStart ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "7"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_DaysSinceStart_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_DaysSinceStart ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "604"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_DaysSinceStart_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_DaysSinceStart ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "369.94550810014726"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_DaysSinceStart_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_DaysSinceStart ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "401.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_PropertyAge
+    a cr:Field ;
+    sc:name "PropertyAge" ;
+    cr:dataType sc:Float .
+
+res:exec_8279955de32e_validationData_field_PropertyAge_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_PropertyAge ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "1089"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_PropertyAge_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_PropertyAge ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_PropertyAge_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_PropertyAge ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "167.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_PropertyAge_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_PropertyAge ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "51.001843884449904"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_PropertyAge_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_PropertyAge ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "47.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_LogLandsize
+    a cr:Field ;
+    sc:name "LogLandsize" ;
+    cr:dataType sc:Float .
+
+res:exec_8279955de32e_validationData_field_LogLandsize_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_LogLandsize ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "62"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_LogLandsize_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_LogLandsize ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_LogLandsize_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_LogLandsize ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "10.518700218288165"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_LogLandsize_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_LogLandsize ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "5.348237447248899"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_LogLandsize_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_LogLandsize ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "6.1431115198565"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_LogBuildingArea
+    a cr:Field ;
+    sc:name "LogBuildingArea" ;
+    cr:dataType sc:Float .
+
+res:exec_8279955de32e_validationData_field_LogBuildingArea_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_LogBuildingArea ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "1296"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_LogBuildingArea_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_LogBuildingArea ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0.6931471805599453"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_LogBuildingArea_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_LogBuildingArea ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "7.3537223303996315"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_LogBuildingArea_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_LogBuildingArea ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "4.812801669965425"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_LogBuildingArea_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_LogBuildingArea ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "4.844187086458591"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_BathroomsPerRoom
+    a cr:Field ;
+    sc:name "BathroomsPerRoom" ;
+    cr:dataType sc:Float .
+
+res:exec_8279955de32e_validationData_field_BathroomsPerRoom_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_BathroomsPerRoom ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "4"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_BathroomsPerRoom_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_BathroomsPerRoom ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0.2"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_BathroomsPerRoom_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_BathroomsPerRoom ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "1.5"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_BathroomsPerRoom_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_BathroomsPerRoom ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.5440849311701081"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_BathroomsPerRoom_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_BathroomsPerRoom ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "0.5"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_BuildingArea_missing
+    a cr:Field ;
+    sc:name "BuildingArea_missing" ;
+    cr:dataType sc:Integer .
+
+res:exec_8279955de32e_validationData_field_BuildingArea_missing_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_BuildingArea_missing ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_BuildingArea_missing_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_BuildingArea_missing ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_BuildingArea_missing_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_BuildingArea_missing ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_BuildingArea_missing_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_BuildingArea_missing ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.47717231222385864"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_BuildingArea_missing_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_BuildingArea_missing ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_YearBuilt_missing
+    a cr:Field ;
+    sc:name "YearBuilt_missing" ;
+    cr:dataType sc:Integer .
+
+res:exec_8279955de32e_validationData_field_YearBuilt_missing_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_YearBuilt_missing ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_YearBuilt_missing_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_YearBuilt_missing ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_YearBuilt_missing_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_YearBuilt_missing ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_YearBuilt_missing_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_YearBuilt_missing ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.4009572901325479"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_YearBuilt_missing_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_YearBuilt_missing ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Landsize_missing
+    a cr:Field ;
+    sc:name "Landsize_missing" ;
+    cr:dataType sc:Integer .
+
+res:exec_8279955de32e_validationData_field_Landsize_missing_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Landsize_missing ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Landsize_missing_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Landsize_missing ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Landsize_missing_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Landsize_missing ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Landsize_missing_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Landsize_missing ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.022827687776141383"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Landsize_missing_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Landsize_missing ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Car_missing
+    a cr:Field ;
+    sc:name "Car_missing" ;
+    cr:dataType sc:Integer .
+
+res:exec_8279955de32e_validationData_field_Car_missing_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Car_missing ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Car_missing_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Car_missing ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Car_missing_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Car_missing ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Car_missing_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Car_missing ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.004786450662739323"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Car_missing_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Car_missing ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Bathroom_missing
+    a cr:Field ;
+    sc:name "Bathroom_missing" ;
+    cr:dataType sc:Integer .
+
+res:exec_8279955de32e_validationData_field_Bathroom_missing_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Bathroom_missing ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Bathroom_missing_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Bathroom_missing ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Bathroom_missing_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Bathroom_missing ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Bathroom_missing_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Bathroom_missing ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.0014727540500736377"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Bathroom_missing_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Bathroom_missing ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Type_h
+    a cr:Field ;
+    sc:name "Type_h" ;
+    cr:dataType sc:Integer .
+
+res:exec_8279955de32e_validationData_field_Type_h_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Type_h ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Type_h_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Type_h ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Type_h_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Type_h ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Type_h_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Type_h ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.6903534609720177"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Type_h_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Type_h ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "1.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Type_t
+    a cr:Field ;
+    sc:name "Type_t" ;
+    cr:dataType sc:Integer .
+
+res:exec_8279955de32e_validationData_field_Type_t_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Type_t ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Type_t_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Type_t ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Type_t_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Type_t ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Type_t_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Type_t ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.08541973490427099"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Type_t_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Type_t ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Type_u
+    a cr:Field ;
+    sc:name "Type_u" ;
+    cr:dataType sc:Integer .
+
+res:exec_8279955de32e_validationData_field_Type_u_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Type_u ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Type_u_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Type_u ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Type_u_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Type_u ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Type_u_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Type_u ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.22422680412371135"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Type_u_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Type_u ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Region_EasternMetropolitan
+    a cr:Field ;
+    sc:name "Region_EasternMetropolitan" ;
+    cr:dataType sc:Integer .
+
+res:exec_8279955de32e_validationData_field_Region_EasternMetropolitan_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Region_EasternMetropolitan ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Region_EasternMetropolitan_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Region_EasternMetropolitan ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Region_EasternMetropolitan_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Region_EasternMetropolitan ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Region_EasternMetropolitan_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Region_EasternMetropolitan ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.10824742268041238"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Region_EasternMetropolitan_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Region_EasternMetropolitan ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Region_EasternVictoria
+    a cr:Field ;
+    sc:name "Region_EasternVictoria" ;
+    cr:dataType sc:Integer .
+
+res:exec_8279955de32e_validationData_field_Region_EasternVictoria_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Region_EasternVictoria ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Region_EasternVictoria_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Region_EasternVictoria ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Region_EasternVictoria_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Region_EasternVictoria ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Region_EasternVictoria_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Region_EasternVictoria ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.004050073637702504"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Region_EasternVictoria_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Region_EasternVictoria ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Region_NorthernMetropolitan
+    a cr:Field ;
+    sc:name "Region_NorthernMetropolitan" ;
+    cr:dataType sc:Integer .
+
+res:exec_8279955de32e_validationData_field_Region_NorthernMetropolitan_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Region_NorthernMetropolitan ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Region_NorthernMetropolitan_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Region_NorthernMetropolitan ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Region_NorthernMetropolitan_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Region_NorthernMetropolitan ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Region_NorthernMetropolitan_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Region_NorthernMetropolitan ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.2864506627393225"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Region_NorthernMetropolitan_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Region_NorthernMetropolitan ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Region_NorthernVictoria
+    a cr:Field ;
+    sc:name "Region_NorthernVictoria" ;
+    cr:dataType sc:Integer .
+
+res:exec_8279955de32e_validationData_field_Region_NorthernVictoria_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Region_NorthernVictoria ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Region_NorthernVictoria_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Region_NorthernVictoria ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Region_NorthernVictoria_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Region_NorthernVictoria ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Region_NorthernVictoria_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Region_NorthernVictoria ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.0029455081001472753"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Region_NorthernVictoria_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Region_NorthernVictoria ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Region_SouthEasternMetropolitan
+    a cr:Field ;
+    sc:name "Region_SouthEasternMetropolitan" ;
+    cr:dataType sc:Integer .
+
+res:exec_8279955de32e_validationData_field_Region_SouthEasternMetropolitan_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Region_SouthEasternMetropolitan ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Region_SouthEasternMetropolitan_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Region_SouthEasternMetropolitan ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Region_SouthEasternMetropolitan_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Region_SouthEasternMetropolitan ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Region_SouthEasternMetropolitan_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Region_SouthEasternMetropolitan ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.03313696612665685"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Region_SouthEasternMetropolitan_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Region_SouthEasternMetropolitan ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Region_SouthernMetropolitan
+    a cr:Field ;
+    sc:name "Region_SouthernMetropolitan" ;
+    cr:dataType sc:Integer .
+
+res:exec_8279955de32e_validationData_field_Region_SouthernMetropolitan_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Region_SouthernMetropolitan ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Region_SouthernMetropolitan_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Region_SouthernMetropolitan ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Region_SouthernMetropolitan_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Region_SouthernMetropolitan ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Region_SouthernMetropolitan_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Region_SouthernMetropolitan ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.34572901325478644"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Region_SouthernMetropolitan_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Region_SouthernMetropolitan ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Region_WesternMetropolitan
+    a cr:Field ;
+    sc:name "Region_WesternMetropolitan" ;
+    cr:dataType sc:Integer .
+
+res:exec_8279955de32e_validationData_field_Region_WesternMetropolitan_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Region_WesternMetropolitan ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Region_WesternMetropolitan_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Region_WesternMetropolitan ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Region_WesternMetropolitan_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Region_WesternMetropolitan ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Region_WesternMetropolitan_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Region_WesternMetropolitan ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.21686303387334316"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Region_WesternMetropolitan_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Region_WesternMetropolitan ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Region_WesternVictoria
+    a cr:Field ;
+    sc:name "Region_WesternVictoria" ;
+    cr:dataType sc:Integer .
+
+res:exec_8279955de32e_validationData_field_Region_WesternVictoria_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Region_WesternVictoria ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Region_WesternVictoria_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Region_WesternVictoria ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Region_WesternVictoria_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Region_WesternVictoria ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "1"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Region_WesternVictoria_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Region_WesternVictoria ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.002577319587628866"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Region_WesternVictoria_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Region_WesternVictoria ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Price
+    a cr:Field ;
+    sc:name "Price" ;
+    cr:dataType sc:Float .
+
+res:exec_8279955de32e_validationData_field_Price_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Price ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Price_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Price ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "200000.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Price_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Price ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "7650000.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Price_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Price ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "1079773.3796023563"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Price_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Price ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "900200.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_LogPrice
+    a cr:Field ;
+    sc:name "LogPrice" ;
+    cr:dataType sc:Float .
+
+res:exec_8279955de32e_validationData_field_LogPrice_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_LogPrice ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_LogPrice_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_LogPrice ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "12.206077645517674"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_LogPrice_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_LogPrice ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "15.850216336521664"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_LogPrice_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_LogPrice ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "13.748314172564026"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_LogPrice_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_LogPrice ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "13.710373326024271"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Regionname
+    a cr:Field ;
+    sc:name "Regionname" ;
+    cr:dataType sc:Text .
+
+res:exec_8279955de32e_validationData_field_Regionname_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Regionname ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Type
+    a cr:Field ;
+    sc:name "Type" ;
+    cr:dataType sc:Text .
+
+res:exec_8279955de32e_validationData_field_Type_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Type ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_Suburb
+    a cr:Field ;
+    sc:name "Suburb" ;
+    cr:dataType sc:Text .
+
+res:exec_8279955de32e_validationData_field_Suburb_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_Suburb ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+
+res:exec_8279955de32e_validationData_field_CouncilArea
+    a cr:Field ;
+    sc:name "CouncilArea" ;
+    cr:dataType sc:Text .
+
+res:exec_8279955de32e_validationData_field_CouncilArea_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_8279955de32e_validationData_field_CouncilArea ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_8279955de32e_04_dataSplitting .
+

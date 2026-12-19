@@ -19,7 +19,16 @@
 {"key":"node_1796925326525","name":"Data","label":"Cleaned Data","shape":"Rectangle","color":"#c4e8ffff","stroke":"#1E5F8B","loc":"1019.6945007631482 -138.1050949067679","type":"Data","width":104,"height":60},
 {"key":"node_1796925354861","name":"Transform","label":"Data Cleaning","shape":"RoundedRectangle","color":"#fbf1b0ff","stroke":"#B8A600","loc":"826.609315284973 -138.10509490676793","type":"Transform","parameter1":15,"width":107,"height":60},
 {"key":"node_1796925380729","name":"Engineer","label":"Feature Engineering","shape":"RoundedRectangle","color":"#f6d6cf","stroke":"#b85068","loc":"1231.1538579083585 -138.1050949067679","type":"Engineer","parameter1":15},
-{"key":"node_1796925392813","name":"Data","label":"Prepared Data","shape":"Rectangle","color":"#c4e8ffff","stroke":"#1E5F8B","loc":"1513.9694932336406 -138.10509490676793","type":"Data"}
+{"key":"node_1796925392813","name":"Data","label":"Prepared Data","shape":"Rectangle","color":"#c4e8ffff","stroke":"#1E5F8B","loc":"1520.4694932336406 -138.10509490676793","type":"Data","width":113,"height":60},
+{"key":"node_1797714391393","name":"Transform","label":"Data Splitting","shape":"RoundedRectangle","color":"#fbf1b0ff","stroke":"#B8A600","loc":"1784.1729596958442 -138.39844533476335","type":"Transform","parameter1":15},
+{"key":"node_1797714464640","name":"Data","label":"Train Data","shape":"Rectangle","color":"#c4e8ffff","stroke":"#1E5F8B","loc":"2028.4607465683057 -138.69179576275883","type":"Data"},
+{"key":"node_1797714526607","name":"Data","label":"Validation Data","shape":"Rectangle","color":"#c4e8ffff","stroke":"#1E5F8B","loc":"2030.760746568306 -5.289295762758765","type":"Data"},
+{"key":"node_1797714545551","name":"Data","label":"Test Data","shape":"Rectangle","color":"#c4e8ffff","stroke":"#1E5F8B","loc":"2030.7607465683059 122.60070423724123","type":"Data"},
+{"key":"node_1797714610911","name":"Train","label":"Model Training","shape":"RoundedRectangle","color":"#ffc2a0","stroke":"#c05f30","loc":"2220.1699909458443 -75.84929576275877","type":"Train","parameter1":15,"width":119,"height":60},
+{"key":"node_1797714692967","name":"Model","label":"Price Prediction Model","shape":"Hexagon","color":"#edd3f3ff","stroke":"#8B4F8B","loc":"2441.3848615657676 -76.14264619075423","type":"Model","parameter1":1,"width":162,"height":60},
+{"key":"node_1797714784279","name":"Deduce","label":"Model Evaluation","shape":"RoundedRectangle","color":"#ffcdcd","stroke":"#a64d79","loc":"2441.5106428157674 122.30735380924577","type":"Deduce","parameter1":15},
+{"key":"node_1797714916199","name":"Data","label":"Prediction Results","shape":"Rectangle","color":"#c4e8ffff","stroke":"#1E5F8B","loc":"2668.4680468750003 122.30735380924575","type":"Data"},
+{"key":"node_1797714953199","name":"Process","label":"Deployment Assessment","shape":"RoundedRectangle","color":"#e6e6e6","stroke":"#6b6b6b","loc":"2906.6080468749997 122.30735380924575","type":"Process","parameter1":15}
 ],
   "linkDataArray": [
 {"from":"node_1796684453359","to":"node_1796684485861"},
@@ -34,5 +43,16 @@
 {"from":"node_1796925354861","to":"node_1796925326525","category":""},
 {"from":"node_1796925326525","to":"node_1796925380729"},
 {"from":"node_1796925380729","to":"node_1796925392813"},
-{"from":"node_1796684518261","to":"node_1796925354861"}
+{"from":"node_1796684518261","to":"node_1796925354861"},
+{"from":"node_1796925392813","to":"node_1797714391393"},
+{"from":"node_1797714391393","to":"node_1797714464640"},
+{"from":"node_1797714391393","to":"node_1797714526607"},
+{"from":"node_1797714391393","to":"node_1797714545551"},
+{"from":"node_1797714464640","to":"node_1797714610911"},
+{"from":"node_1797714526607","to":"node_1797714610911"},
+{"from":"node_1797714610911","to":"node_1797714692967"},
+{"from":"node_1797714545551","to":"node_1797714784279"},
+{"from":"node_1797714692967","to":"node_1797714784279"},
+{"from":"node_1797714784279","to":"node_1797714916199"},
+{"from":"node_1797714916199","to":"node_1797714953199"}
 ]}
