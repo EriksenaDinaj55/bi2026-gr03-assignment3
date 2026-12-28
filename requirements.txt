@@ -1,0 +1,7 @@
+# The final model was selected and trained with exactly this version (see notes 4f and 5a)
+scikit-learn==1.9.1
+pandas
+numpy
+matplotlib
+rdflib
+starvers @ git+https://github.com/AllStarsAT/starvers.git
