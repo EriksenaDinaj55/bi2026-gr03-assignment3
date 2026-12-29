@@ -1,0 +1,403 @@
+@prefix beam: <http://w3id.org/beam/core#> .
+@prefix bi: <http://w3id.org/beam/ext-bi#> .
+@prefix cr: <http://mlcommons.org/croissant/> .
+@prefix dqv: <http://www.w3.org/ns/dqv#> .
+@prefix mls: <http://www.w3.org/ns/mls#> .
+@prefix pplan: <http://purl.org/net/p-plan#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix res: <http://tuwien.ac.at/194-01/bi2026/gr003/> .
+@prefix sc: <https://schema.org/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+res:exec_95ca32af688e_06_modelEvaluation
+    a prov:Activity, pplan:Activity ;
+    rdfs:label "Model Evaluation"@en ;
+    pplan:correspondsToStep res:modelEvaluation ;
+    prov:startedAtTime "2026-12-29T06:28:39+01:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-29T06:28:40+01:00"^^xsd:dateTime ;
+    beam:cpuSeconds "0.837388"^^xsd:decimal ;
+    prov:used res:exec_95ca32af688e_pricePredictionModel, res:exec_95ca32af688e_testData ;
+    prov:wasAssociatedWith res:student_b, res:exec_95ca32af688e_environment ;
+    rdfs:comment "phase: evaluation; status: ok"@en ;
+    sc:softwareRequirements "scikit-learn==1.9.1" ;
+    rdfs:comment "5a Test performance of the final model (max_depth=None, 2716 held-out rows, never used for training or tuning): MAE = 162,304 AUD, RMSE = 313,869 AUD, R2 = 0.7559, share within 15% = 64.87%. Missing values were filled with the medians stored on the model (train + validation only); predictions were inverted with expm1."@en ;
+    rdfs:comment "5a Comparison with validation: MAE 163,504 -> 162,304 AUD and share within 15% 64.62% -> 64.87% are nearly unchanged, so there is no sign that tuning overfitted the validation set. The final model was also trained on more data (train + validation). RMSE rises from 293,481 to 313,869 AUD and R2 falls from 0.7969 to 0.7559, because both square the errors and react to single extreme sales: the largest error is one sale in Mulgrave (South-Eastern Metropolitan, sold for 9,000,000, predicted 973,542 AUD). Without this one row RMSE would be 273,535 AUD. The row stays in all reported metrics."@en ;
+    rdfs:comment "5a Reproducibility point for 6d: the validation MAEs of max_depth 20, 25, 30 and None differ by only 39 AUD, so the lowest one depends on the environment: None in the original run of 19 December 2026 (scikit-learn 1.9.1), 25 on a second machine (macOS) with scikit-learn 1.8.0, and 30 on that same machine with 1.9.1. Pinning scikit-learn==1.9.1 (requirements.txt) alone therefore does not reproduce the ranking; the exact cause was not isolated. max_depth=None is kept as the agreed Section 4 choice, fixed before the test set was scored; the near-tie means that this has little effect on quality (a trial run in which the automatic selection picked 30 gave a test MAE of 162,195 AUD; it was not used to choose the model)."@en ;
+    rdfs:comment "5b Baselines (one constant price from train + validation, scored on the same test rows): Mean baseline (1,076,284 AUD): MAE = 458,003, RMSE = 635,298, R2 = -0.0000, within 15% = 17.78%; Median baseline (902,000 AUD): MAE = 434,516, RMSE = 657,976, R2 = -0.0727, within 15% = 23.01%. The final model lowers MAE by 63% against the stronger (median) baseline."@en ;
+    rdfs:comment "5b State of the art (published results on the same Kaggle Melbourne Housing Snapshot): (1) Kaggle Learn 'Random Forests' tutorial: validation MAE of about 191,670 AUD with a default random forest, 7 features and only the 6,196 complete rows (figure read from a mirror of the tutorial and reproduced from melb_data.csv to within 20 AUD). (2) GitHub project 'melbourne-property-predictor' (not peer reviewed), random 20% hold-out of 2,716 rows: random forest MAE 181,805 and RMSE 298,965 AUD, XGBoost MAE 172,521 and RMSE 281,112 AUD, R2 on log price 0.831 and 0.853. Our model: MAE 162,304, RMSE 313,869 AUD, R2 on log price 0.861. It is in the same range: lower MAE, but higher RMSE than both models of (2). This is not a ranking: rows, splits, features and missing-value handling differ. (3) Peer-reviewed work on Melbourne exists (Phan 2018, iCMLDE, doi:10.1109/icmlde.2018.00017), but its error values could not be accessed, so none are quoted. No peer-reviewed result with a directly comparable setup was found."@en ;
+    sc:citation <https://www.kaggle.com/code/dansbecker/random-forests> ;
+    sc:citation <https://criskrus.github.io/kaggle/07-intro-to-machine-learning/06-random-forests/random-forests.html> ;
+    sc:citation <https://github.com/Dauntingbelief/melbourne-property-predictor> ;
+    sc:citation <https://doi.org/10.1109/icmlde.2018.00017> ;
+    rdfs:comment "5c Errors by price quintile (pd.qcut on test Price, Q1 = cheapest): Q1: n=551, MAE=72,734, median abs. error=10.7%, median signed error=+6.9%; Q2: n=538, MAE=83,650, median abs. error=9.1%, median signed error=+1.0%; Q3: n=544, MAE=113,307, median abs. error=9.6%, median signed error=+1.5%; Q4: n=542, MAE=168,451, median abs. error=10.2%, median signed error=-2.4%; Q5: n=541, MAE=374,857, median abs. error=13.2%, median signed error=-8.7%. MAE in AUD grows with price; in relative terms the middle of the market is predicted best. The model overestimates the cheapest and underestimates the most expensive fifth (regression towards the mean)."@en ;
+    rdfs:comment "5c Errors by Regionname: Southern Metropolitan: n=939, MAE=231,619, median abs. error=12.0%, median signed error=-0.2%; South-Eastern Metropolitan: n=90, MAE=209,615, median abs. error=9.4%, median signed error=+0.6%; Eastern Metropolitan: n=294, MAE=159,993, median abs. error=10.5%, median signed error=+0.1%; Northern Metropolitan: n=778, MAE=116,216, median abs. error=9.5%, median signed error=-0.3%; Western Metropolitan: n=590, MAE=110,464, median abs. error=9.7%, median signed error=+0.1%; Eastern Victoria: n=11, MAE=99,187, median abs. error=13.6%, median signed error=-3.7%; Northern Victoria: n=8, MAE=61,631, median abs. error=6.5%, median signed error=-4.2%; Western Victoria: n=6, MAE=41,738, median abs. error=5.7%, median signed error=-5.0%. Figure 8: figures/fig8_errors_by_price_and_region.png."@en ;
+    rdfs:comment "5e Bias check on Regionname: regional MAE gap = 79.8% (Section 1 definition, all 8 regions; worst region Southern Metropolitan with n=939, mean of regional MAEs 128,808 AUD). Uncertainty: Eastern Victoria (n=11), Northern Victoria (n=8), Western Victoria (n=6) have very few test rows, so their MAEs are unreliable. They are not the worst regions, but their low prices and low MAEs pull the 8-region mean down and widen the gap. South-Eastern Metropolitan is also unstable: without the one extreme Mulgrave sale its MAE would be 121,785 instead of 209,615 AUD."@en ;
+    rdfs:comment "5e Sensitivity checks (not the criterion): gap without regions below 20 test rows = 39.9%; gap relative to the overall test MAE = 42.7%. Both are smaller but also above 30%, so the conclusion does not depend on the definition. Part of the gap reflects price level, because MAE is in AUD: the median percentage errors of the regions lie much closer together."@en ;
+    rdfs:comment "5e Bias check on Type (h = house, t = townhouse, u = unit): h: n=1882, MAE=187,611, median abs. error=10.0%, median signed error=-0.3%; t: n=240, MAE=137,142, median abs. error=11.2%, median signed error=+2.9%; u: n=594, MAE=92,290, median abs. error=11.7%, median signed error=-1.3%. Houses have the highest MAE, but units have the highest median percentage error, so the disadvantaged group depends on the metric. Figure 9: figures/fig9_bias_region_and_type.png."@en ;
+    sc:keywords "evaluation, test-set, baselines, subgroup-errors, bias-check" .
+
+res:exec_95ca32af688e_predictionResults
+    a prov:Entity, pplan:Entity, sc:Dataset ;
+    pplan:correspondsToVariable res:predictionResults ;
+    prov:wasGeneratedBy res:exec_95ca32af688e_06_modelEvaluation ;
+    prov:wasDerivedFrom res:exec_95ca32af688e_pricePredictionModel, res:exec_95ca32af688e_testData ;
+    prov:generatedAtTime "2026-12-29T06:28:40+01:00"^^xsd:dateTime ;
+    cr:recordSet res:exec_95ca32af688e_predictionResults_records ;
+    sc:sha256 "762466b56955d125de8beda60f7ae020cbf8865b0869dfe5499e8f43ed1aa602" ;
+    sc:description "Test-set predictions of the final model with errors in AUD and percent, price quintile and subgroup columns." ;
+    prov:wasAttributedTo res:student_b .
+
+res:exec_95ca32af688e_predictionResults_records
+    a cr:RecordSet ;
+    cr:field res:exec_95ca32af688e_predictionResults_field_Regionname, res:exec_95ca32af688e_predictionResults_field_Type, res:exec_95ca32af688e_predictionResults_field_Suburb, res:exec_95ca32af688e_predictionResults_field_Distance, res:exec_95ca32af688e_predictionResults_field_actual_price, res:exec_95ca32af688e_predictionResults_field_predicted_price, res:exec_95ca32af688e_predictionResults_field_error_aud, res:exec_95ca32af688e_predictionResults_field_abs_error_aud, res:exec_95ca32af688e_predictionResults_field_pct_error, res:exec_95ca32af688e_predictionResults_field_abs_pct_error, res:exec_95ca32af688e_predictionResults_field_within_15pct, res:exec_95ca32af688e_predictionResults_field_price_quintile .
+
+res:exec_95ca32af688e_predictionResults_records_rowCount
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_95ca32af688e_predictionResults_records ;
+    dqv:isMeasurementOf beam:rowCount ;
+    dqv:value "2716"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_95ca32af688e_06_modelEvaluation .
+
+res:exec_95ca32af688e_predictionResults_field_Regionname
+    a cr:Field ;
+    sc:name "Regionname" ;
+    cr:dataType sc:Text .
+
+res:exec_95ca32af688e_predictionResults_field_Regionname_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_95ca32af688e_predictionResults_field_Regionname ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_95ca32af688e_06_modelEvaluation .
+
+res:exec_95ca32af688e_predictionResults_field_Type
+    a cr:Field ;
+    sc:name "Type" ;
+    cr:dataType sc:Text .
+
+res:exec_95ca32af688e_predictionResults_field_Type_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_95ca32af688e_predictionResults_field_Type ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_95ca32af688e_06_modelEvaluation .
+
+res:exec_95ca32af688e_predictionResults_field_Suburb
+    a cr:Field ;
+    sc:name "Suburb" ;
+    cr:dataType sc:Text .
+
+res:exec_95ca32af688e_predictionResults_field_Suburb_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_95ca32af688e_predictionResults_field_Suburb ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_95ca32af688e_06_modelEvaluation .
+
+res:exec_95ca32af688e_predictionResults_field_Distance
+    a cr:Field ;
+    sc:name "Distance" ;
+    cr:dataType sc:Float .
+
+res:exec_95ca32af688e_predictionResults_field_Distance_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_95ca32af688e_predictionResults_field_Distance ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_95ca32af688e_06_modelEvaluation .
+
+res:exec_95ca32af688e_predictionResults_field_Distance_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_95ca32af688e_predictionResults_field_Distance ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_95ca32af688e_06_modelEvaluation .
+
+res:exec_95ca32af688e_predictionResults_field_Distance_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_95ca32af688e_predictionResults_field_Distance ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "47.4"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_95ca32af688e_06_modelEvaluation .
+
+res:exec_95ca32af688e_predictionResults_field_Distance_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_95ca32af688e_predictionResults_field_Distance ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "10.243446244477171"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_95ca32af688e_06_modelEvaluation .
+
+res:exec_95ca32af688e_predictionResults_field_Distance_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_95ca32af688e_predictionResults_field_Distance ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "9.2"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_95ca32af688e_06_modelEvaluation .
+
+res:exec_95ca32af688e_predictionResults_field_actual_price
+    a cr:Field ;
+    sc:name "actual_price" ;
+    cr:dataType sc:Float .
+
+res:exec_95ca32af688e_predictionResults_field_actual_price_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_95ca32af688e_predictionResults_field_actual_price ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_95ca32af688e_06_modelEvaluation .
+
+res:exec_95ca32af688e_predictionResults_field_actual_price_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_95ca32af688e_predictionResults_field_actual_price ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "210000.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_95ca32af688e_06_modelEvaluation .
+
+res:exec_95ca32af688e_predictionResults_field_actual_price_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_95ca32af688e_predictionResults_field_actual_price ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "9000000.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_95ca32af688e_06_modelEvaluation .
+
+res:exec_95ca32af688e_predictionResults_field_actual_price_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_95ca32af688e_predictionResults_field_actual_price ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "1073282.9966863033"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_95ca32af688e_06_modelEvaluation .
+
+res:exec_95ca32af688e_predictionResults_field_actual_price_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_95ca32af688e_predictionResults_field_actual_price ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "905000.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_95ca32af688e_06_modelEvaluation .
+
+res:exec_95ca32af688e_predictionResults_field_predicted_price
+    a cr:Field ;
+    sc:name "predicted_price" ;
+    cr:dataType sc:Float .
+
+res:exec_95ca32af688e_predictionResults_field_predicted_price_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_95ca32af688e_predictionResults_field_predicted_price ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_95ca32af688e_06_modelEvaluation .
+
+res:exec_95ca32af688e_predictionResults_field_predicted_price_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_95ca32af688e_predictionResults_field_predicted_price ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "207420.90868722467"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_95ca32af688e_06_modelEvaluation .
+
+res:exec_95ca32af688e_predictionResults_field_predicted_price_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_95ca32af688e_predictionResults_field_predicted_price ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "4384974.057473066"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_95ca32af688e_06_modelEvaluation .
+
+res:exec_95ca32af688e_predictionResults_field_predicted_price_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_95ca32af688e_predictionResults_field_predicted_price ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "1050123.0577624189"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_95ca32af688e_06_modelEvaluation .
+
+res:exec_95ca32af688e_predictionResults_field_predicted_price_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_95ca32af688e_predictionResults_field_predicted_price ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "921464.6406341024"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_95ca32af688e_06_modelEvaluation .
+
+res:exec_95ca32af688e_predictionResults_field_error_aud
+    a cr:Field ;
+    sc:name "error_aud" ;
+    cr:dataType sc:Float .
+
+res:exec_95ca32af688e_predictionResults_field_error_aud_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_95ca32af688e_predictionResults_field_error_aud ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_95ca32af688e_06_modelEvaluation .
+
+res:exec_95ca32af688e_predictionResults_field_error_aud_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_95ca32af688e_predictionResults_field_error_aud ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "-8026457.9329836"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_95ca32af688e_06_modelEvaluation .
+
+res:exec_95ca32af688e_predictionResults_field_error_aud_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_95ca32af688e_predictionResults_field_error_aud ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "1194729.9858012823"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_95ca32af688e_06_modelEvaluation .
+
+res:exec_95ca32af688e_predictionResults_field_error_aud_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_95ca32af688e_predictionResults_field_error_aud ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "-23159.938923884423"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_95ca32af688e_06_modelEvaluation .
+
+res:exec_95ca32af688e_predictionResults_field_error_aud_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_95ca32af688e_predictionResults_field_error_aud ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "-1638.0781769786263"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_95ca32af688e_06_modelEvaluation .
+
+res:exec_95ca32af688e_predictionResults_field_abs_error_aud
+    a cr:Field ;
+    sc:name "abs_error_aud" ;
+    cr:dataType sc:Float .
+
+res:exec_95ca32af688e_predictionResults_field_abs_error_aud_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_95ca32af688e_predictionResults_field_abs_error_aud ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_95ca32af688e_06_modelEvaluation .
+
+res:exec_95ca32af688e_predictionResults_field_abs_error_aud_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_95ca32af688e_predictionResults_field_abs_error_aud ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "94.44054107845295"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_95ca32af688e_06_modelEvaluation .
+
+res:exec_95ca32af688e_predictionResults_field_abs_error_aud_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_95ca32af688e_predictionResults_field_abs_error_aud ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "8026457.9329836"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_95ca32af688e_06_modelEvaluation .
+
+res:exec_95ca32af688e_predictionResults_field_abs_error_aud_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_95ca32af688e_predictionResults_field_abs_error_aud ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "162304.07393713665"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_95ca32af688e_06_modelEvaluation .
+
+res:exec_95ca32af688e_predictionResults_field_abs_error_aud_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_95ca32af688e_predictionResults_field_abs_error_aud ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "93763.64423443592"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_95ca32af688e_06_modelEvaluation .
+
+res:exec_95ca32af688e_predictionResults_field_pct_error
+    a cr:Field ;
+    sc:name "pct_error" ;
+    cr:dataType sc:Float .
+
+res:exec_95ca32af688e_predictionResults_field_pct_error_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_95ca32af688e_predictionResults_field_pct_error ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_95ca32af688e_06_modelEvaluation .
+
+res:exec_95ca32af688e_predictionResults_field_pct_error_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_95ca32af688e_predictionResults_field_pct_error ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "-89.18286592204"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_95ca32af688e_06_modelEvaluation .
+
+res:exec_95ca32af688e_predictionResults_field_pct_error_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_95ca32af688e_predictionResults_field_pct_error ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "228.7282319691369"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_95ca32af688e_06_modelEvaluation .
+
+res:exec_95ca32af688e_predictionResults_field_pct_error_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_95ca32af688e_predictionResults_field_pct_error ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "1.9403103169200042"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_95ca32af688e_06_modelEvaluation .
+
+res:exec_95ca32af688e_predictionResults_field_pct_error_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_95ca32af688e_predictionResults_field_pct_error ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "-0.17164445867070083"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_95ca32af688e_06_modelEvaluation .
+
+res:exec_95ca32af688e_predictionResults_field_abs_pct_error
+    a cr:Field ;
+    sc:name "abs_pct_error" ;
+    cr:dataType sc:Float .
+
+res:exec_95ca32af688e_predictionResults_field_abs_pct_error_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_95ca32af688e_predictionResults_field_abs_pct_error ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_95ca32af688e_06_modelEvaluation .
+
+res:exec_95ca32af688e_predictionResults_field_abs_pct_error_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_95ca32af688e_predictionResults_field_abs_pct_error ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0.0048619082930677635"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_95ca32af688e_06_modelEvaluation .
+
+res:exec_95ca32af688e_predictionResults_field_abs_pct_error_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_95ca32af688e_predictionResults_field_abs_pct_error ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "228.7282319691369"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_95ca32af688e_06_modelEvaluation .
+
+res:exec_95ca32af688e_predictionResults_field_abs_pct_error_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_95ca32af688e_predictionResults_field_abs_pct_error ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "14.140480566298057"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_95ca32af688e_06_modelEvaluation .
+
+res:exec_95ca32af688e_predictionResults_field_abs_pct_error_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_95ca32af688e_predictionResults_field_abs_pct_error ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "10.439899885317363"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_95ca32af688e_06_modelEvaluation .
+
+res:exec_95ca32af688e_predictionResults_field_within_15pct
+    a cr:Field ;
+    sc:name "within_15pct" ;
+    cr:dataType sc:Boolean .
+
+res:exec_95ca32af688e_predictionResults_field_within_15pct_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_95ca32af688e_predictionResults_field_within_15pct ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_95ca32af688e_06_modelEvaluation .
+
+res:exec_95ca32af688e_predictionResults_field_price_quintile
+    a cr:Field ;
+    sc:name "price_quintile" ;
+    cr:dataType sc:Text .
+
+res:exec_95ca32af688e_predictionResults_field_price_quintile_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_95ca32af688e_predictionResults_field_price_quintile ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_95ca32af688e_06_modelEvaluation .
+
