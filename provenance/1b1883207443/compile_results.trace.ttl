@@ -1,0 +1,72 @@
+@prefix beam: <http://w3id.org/beam/core#> .
+@prefix bi: <http://w3id.org/beam/ext-bi#> .
+@prefix cr: <http://mlcommons.org/croissant/> .
+@prefix dqv: <http://www.w3.org/ns/dqv#> .
+@prefix mls: <http://www.w3.org/ns/mls#> .
+@prefix pplan: <http://purl.org/net/p-plan#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix res: <http://tuwien.ac.at/194-01/bi2026/gr003/> .
+@prefix sc: <https://schema.org/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+res:exec_1b1883207443_compile_results
+    a prov:Activity ;
+    rdfs:label "Compile results"@en ;
+    prov:startedAtTime "2027-01-02T12:14:56+01:00"^^xsd:dateTime ;
+    prov:endedAtTime "2027-01-02T12:14:56+01:00"^^xsd:dateTime ;
+    beam:cpuSeconds "0.000546"^^xsd:decimal ;
+    prov:used res:exec_1b1883207443_rawData, res:exec_1b1883207443_cleanedData, res:exec_1b1883207443_preparedData, res:exec_1b1883207443_testData, res:exec_1b1883207443_trainData, res:exec_1b1883207443_validationData, res:exec_1b1883207443_pricePredictionModel, res:exec_1b1883207443_predictionResults ;
+    prov:wasAssociatedWith res:student_b, res:exec_1b1883207443_environment ;
+    rdfs:comment "phase: -; status: ok"@en ;
+    rdfs:comment "5d Criteria fixed before scoring the test set: the regional gap follows the Section 1 metric definition verbatim (res:maxRegionalMAEGap: 'Relative MAE gap between worst and average Regionname'), i.e. gap = (max regional MAE - mean of the 8 regional MAEs) / mean of the 8 regional MAEs, in percent, unweighted, with all 8 regions included. The Section 1 thresholds are unchanged: Test MAE <= 175,000 AUD, Fair Appraisal Share >= 80%, Max Regional MAE Gap <= 30%."@en ;
+    rdfs:comment "5d Results against the success criteria on the held-out test set: Fair Appraisal Share >= 80 PERCENT: measured 64.87 -> FAIL; Max Regional MAE Gap <= 30 PERCENT: measured 79.82 -> FAIL; Test MAE <= 175000 UNITLESS: measured 162,304.07 -> PASS."@en ;
+    rdfs:comment "5d Additional test metrics without a Section 1 threshold: RMSE = 313,869 AUD, R2 = 0.7559."@en .
+
+res:exec_1b1883207443_fairAppraisalShare_value
+    a qudt:QuantityValue ;
+    qudt:numericValue "64.87481590574374"^^xsd:decimal ;
+    qudt:unit unit:PERCENT .
+
+res:exec_1b1883207443_fairAppraisalShare_result
+    a prov:Entity, beam:EvaluationResult ;
+    rdfs:label "Fair Appraisal Share result"@en ;
+    rdfs:comment "Threshold >= 80 PERCENT NOT met"@en ;
+    beam:evaluatedAgainst res:n80PercentOfAppraisalsWithin15Percent ;
+    prov:wasGeneratedBy res:exec_1b1883207443_compile_results ;
+    beam:measuredValue res:exec_1b1883207443_fairAppraisalShare_value ;
+    beam:meetsSuccessCriteria "false"^^xsd:boolean ;
+    prov:generatedAtTime "2027-01-02T12:14:56+01:00"^^xsd:dateTime .
+
+res:exec_1b1883207443_maxRegionalMAEGap_value
+    a qudt:QuantityValue ;
+    qudt:numericValue "79.81712848933505"^^xsd:decimal ;
+    qudt:unit unit:PERCENT .
+
+res:exec_1b1883207443_maxRegionalMAEGap_result
+    a prov:Entity, beam:EvaluationResult ;
+    rdfs:label "Max Regional MAE Gap result"@en ;
+    rdfs:comment "Threshold <= 30 PERCENT NOT met"@en ;
+    beam:evaluatedAgainst res:regionalMAEGapAtMost30Percent ;
+    prov:wasGeneratedBy res:exec_1b1883207443_compile_results ;
+    beam:measuredValue res:exec_1b1883207443_maxRegionalMAEGap_value ;
+    beam:meetsSuccessCriteria "false"^^xsd:boolean ;
+    prov:generatedAtTime "2027-01-02T12:14:56+01:00"^^xsd:dateTime .
+
+res:exec_1b1883207443_testMAE_value
+    a qudt:QuantityValue ;
+    qudt:numericValue "162304.0739371367"^^xsd:decimal ;
+    qudt:unit unit:UNITLESS .
+
+res:exec_1b1883207443_testMAE_result
+    a prov:Entity, beam:EvaluationResult ;
+    rdfs:label "Test MAE result"@en ;
+    rdfs:comment "Threshold <= 175000 UNITLESS met"@en ;
+    beam:evaluatedAgainst res:testMAEAtMost175000AUD ;
+    prov:wasGeneratedBy res:exec_1b1883207443_compile_results ;
+    beam:measuredValue res:exec_1b1883207443_testMAE_value ;
+    beam:meetsSuccessCriteria "true"^^xsd:boolean ;
+    prov:generatedAtTime "2027-01-02T12:14:56+01:00"^^xsd:dateTime .
+

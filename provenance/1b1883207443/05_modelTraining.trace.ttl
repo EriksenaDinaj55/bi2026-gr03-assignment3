@@ -1,0 +1,222 @@
+@prefix beam: <http://w3id.org/beam/core#> .
+@prefix bi: <http://w3id.org/beam/ext-bi#> .
+@prefix cr: <http://mlcommons.org/croissant/> .
+@prefix dqv: <http://www.w3.org/ns/dqv#> .
+@prefix mls: <http://www.w3.org/ns/mls#> .
+@prefix pplan: <http://purl.org/net/p-plan#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix res: <http://tuwien.ac.at/194-01/bi2026/gr003/> .
+@prefix sc: <https://schema.org/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+res:exec_1b1883207443_05_modelTraining
+    a prov:Activity, pplan:Activity ;
+    rdfs:label "Model Training"@en ;
+    pplan:correspondsToStep res:modelTraining ;
+    prov:startedAtTime "2027-01-02T12:14:39+01:00"^^xsd:dateTime ;
+    prov:endedAtTime "2027-01-02T12:14:52+01:00"^^xsd:dateTime ;
+    beam:cpuSeconds "70.842722"^^xsd:decimal ;
+    prov:used res:exec_1b1883207443_trainData, res:exec_1b1883207443_validationData ;
+    prov:wasAssociatedWith res:student_a, res:student_b, res:exec_1b1883207443_environment ;
+    rdfs:comment "phase: modeling; status: ok"@en ;
+    a mls:Run ;
+    mls:executes res:exec_1b1883207443_pricePredictionModel_implementation ;
+    mls:hasOutput res:exec_1b1883207443_pricePredictionModel ;
+    mls:hasInput res:exec_1b1883207443_pricePredictionModel_setting_bootstrap, res:exec_1b1883207443_pricePredictionModel_setting_ccp_alpha, res:exec_1b1883207443_pricePredictionModel_setting_criterion, res:exec_1b1883207443_pricePredictionModel_setting_max_depth, res:exec_1b1883207443_pricePredictionModel_setting_max_features, res:exec_1b1883207443_pricePredictionModel_setting_max_leaf_nodes, res:exec_1b1883207443_pricePredictionModel_setting_max_samples, res:exec_1b1883207443_pricePredictionModel_setting_min_impurity_decrease, res:exec_1b1883207443_pricePredictionModel_setting_min_samples_leaf, res:exec_1b1883207443_pricePredictionModel_setting_min_samples_split, res:exec_1b1883207443_pricePredictionModel_setting_min_weight_fraction_leaf, res:exec_1b1883207443_pricePredictionModel_setting_monotonic_cst, res:exec_1b1883207443_pricePredictionModel_setting_n_estimators, res:exec_1b1883207443_pricePredictionModel_setting_n_jobs, res:exec_1b1883207443_pricePredictionModel_setting_oob_score, res:exec_1b1883207443_pricePredictionModel_setting_random_state, res:exec_1b1883207443_pricePredictionModel_setting_verbose, res:exec_1b1883207443_pricePredictionModel_setting_warm_start ;
+    rdfs:comment "4a Candidate algorithms and selection: Four supervised regression families were considered for predicting Melbourne house prices from 30 mixed numeric, spatial, missing-flag, and one-hot features: (1) Linear / Ridge Regression (fast and interpretable, but Section 2 showed strong non-linear spatial effects where Distance and coordinates have weak linear correlation |r| <= 0.21); (2) k-Nearest Neighbors Regression (sensitive to feature scaling, high dimensionality with 30 columns, and sparse regional Victoria neighborhoods); (3) RandomForestRegressor (handles non-linear location-by-type interactions without feature scaling, resists extreme area outliers, aligns with Section 1e baseline benchmarks, and provides transparent complexity control); (4) HistGradientBoostingRegressor (strong tabular accuracy, but more interacting hyperparameters such as learning_rate, max_leaf_nodes, and l2_regularization). Selected algorithm: scikit-learn RandomForestRegressor trained on LogPrice = log(1 + Price) to stabilize right-skewed sale prices, with predictions inverted via expm1 for AUD error metrics."@en ;
+    rdfs:comment "4b Hyperparameter selection and tuning plan: Key RandomForestRegressor hyperparameters include n_estimators, max_depth, min_samples_split, min_samples_leaf, max_features, criterion, and bootstrap. We selected max_depth as the primary tuning parameter because it directly controls the bias-variance trade-off of tree interactions (shallow trees underfit suburb-level price structure; unconstrained trees can overfit noise and increase training time). Grid tested: [4, 6, 8, 10, 12, 16, 20, 25, 30, None] using finer step-width (+2) across 4-12 where validation error falls steeply, and wider steps (+4/+5 plus unconstrained None) up to plateau. All other parameters were explicitly fixed for reproducibility: n_estimators=200, criterion='squared_error', min_samples_split=2, min_samples_leaf=1, max_features=1.0, bootstrap=True, random_state=42, n_jobs=-1. Missing numeric values were median-imputed strictly using training-split medians (zero leakage)."@en ;
+    rdfs:comment "4d/4e Validation tuning results across all 10 max_depth settings (AUD scale): max_depth=4: TrainMAE=261202, ValMAE=264985, ValRMSE=431609, ValR2=0.5608, ValFair15=40.21%, Time=0.35s; max_depth=6: TrainMAE=211277, ValMAE=221089, ValRMSE=374806, ValR2=0.6688, ValFair15=49.82%, Time=0.43s; max_depth=8: TrainMAE=175303, ValMAE=196695, ValRMSE=337394, ValR2=0.7316, ValFair15=54.93%, Time=0.56s; max_depth=10: TrainMAE=142967, ValMAE=182369, ValRMSE=316640, ValR2=0.7636, ValFair15=59.17%, Time=0.69s; max_depth=12: TrainMAE=115080, ValMAE=172884, ValRMSE=304603, ValR2=0.7812, ValFair15=61.41%, Time=0.79s; max_depth=16: TrainMAE=79148, ValMAE=165160, ValRMSE=294368, ValR2=0.7957, ValFair15=63.73%, Time=0.95s; max_depth=20: TrainMAE=65944, ValMAE=163466, ValRMSE=292778, ValR2=0.7979, ValFair15=64.65%, Time=1.03s; max_depth=25: TrainMAE=62416, ValMAE=163498, ValRMSE=292607, ValR2=0.7981, ValFair15=64.32%, Time=1.08s; max_depth=30: TrainMAE=62188, ValMAE=163466, ValRMSE=293647, ValR2=0.7967, ValFair15=64.54%, Time=1.08s; max_depth=None: TrainMAE=62158, ValMAE=163504, ValRMSE=293481, ValR2=0.7969, ValFair15=64.62%, Time=1.14s"@en ;
+    rdfs:comment "4e Tuning figure saved to figures/fig7_hyperparameter_tuning.png and full table saved to tuning_results.csv. 4f Model selection: max_depth=None had the lowest validation MAE in the original run of 19 December 2026 and is kept as agreed with Eriksena. Lowest in this run: max_depth=30 (163,466 AUD), a near-tie. Selected setting in this run: validation MAE 163,504 AUD (Val R2=0.7969, Val Fair Appraisal Share +-15%=64.62%, fit time=1.14s)."@en ;
+    rdfs:comment "4g Final model retraining: retrained RandomForestRegressor with identical hyperparameters (max_depth=None, n_estimators=200, criterion='squared_error', min_samples_split=2, min_samples_leaf=1, max_features=1.0, bootstrap=True, random_state=42) on full train + validation data (10864 rows, 80%) in 1.53s, refitting median imputation on train + validation only and storing train_medians_ on the model for leak-free test evaluation in Step 06."@en ;
+    sc:keywords "modeling, random-forest, hyperparameter-tuning, max-depth, log-target" ;
+    rdfs:comment "Re-run fix: pandas converted max_depth=None to NaN inside tuning_results; explicitly cast best_depth back to Python None/int before retraining the final model."@en .
+
+res:exec_1b1883207443_pricePredictionModel
+    a prov:Entity, pplan:Entity ;
+    pplan:correspondsToVariable res:pricePredictionModel ;
+    prov:wasGeneratedBy res:exec_1b1883207443_05_modelTraining ;
+    prov:wasDerivedFrom res:exec_1b1883207443_trainData, res:exec_1b1883207443_validationData ;
+    prov:generatedAtTime "2027-01-02T12:14:52+01:00"^^xsd:dateTime ;
+    sc:sha256 "4ab6ae9e3bfc7f6674127bda674c5668fe9989cda7fb2ce3de8db9f9fcc82761" ;
+    a mls:Model ;
+    mls:hasQuality res:exec_1b1883207443_pricePredictionModel_learned_n_features_in, res:exec_1b1883207443_pricePredictionModel_learned_feature_names_in ;
+    sc:description "Final RandomForestRegressor (max_depth=None, n_estimators=200, random_state=42) trained on 80% train+validation data (10864 rows, 30 features) predicting LogPrice." ;
+    prov:wasAttributedTo res:student_a .
+
+res:exec_1b1883207443_pricePredictionModel_implementation
+    a mls:Implementation ;
+    rdfs:label "sklearn.ensemble._forest.RandomForestRegressor" ;
+    sc:softwareVersion "scikit-learn 1.9.1" ;
+    mls:hasHyperParameter res:exec_1b1883207443_pricePredictionModel_hyperParameter_bootstrap, res:exec_1b1883207443_pricePredictionModel_hyperParameter_ccp_alpha, res:exec_1b1883207443_pricePredictionModel_hyperParameter_criterion, res:exec_1b1883207443_pricePredictionModel_hyperParameter_max_depth, res:exec_1b1883207443_pricePredictionModel_hyperParameter_max_features, res:exec_1b1883207443_pricePredictionModel_hyperParameter_max_leaf_nodes, res:exec_1b1883207443_pricePredictionModel_hyperParameter_max_samples, res:exec_1b1883207443_pricePredictionModel_hyperParameter_min_impurity_decrease, res:exec_1b1883207443_pricePredictionModel_hyperParameter_min_samples_leaf, res:exec_1b1883207443_pricePredictionModel_hyperParameter_min_samples_split, res:exec_1b1883207443_pricePredictionModel_hyperParameter_min_weight_fraction_leaf, res:exec_1b1883207443_pricePredictionModel_hyperParameter_monotonic_cst, res:exec_1b1883207443_pricePredictionModel_hyperParameter_n_estimators, res:exec_1b1883207443_pricePredictionModel_hyperParameter_n_jobs, res:exec_1b1883207443_pricePredictionModel_hyperParameter_oob_score, res:exec_1b1883207443_pricePredictionModel_hyperParameter_random_state, res:exec_1b1883207443_pricePredictionModel_hyperParameter_verbose, res:exec_1b1883207443_pricePredictionModel_hyperParameter_warm_start .
+
+res:exec_1b1883207443_pricePredictionModel_hyperParameter_bootstrap
+    a mls:HyperParameter ;
+    rdfs:label "bootstrap" .
+
+res:exec_1b1883207443_pricePredictionModel_setting_bootstrap
+    a mls:HyperParameterSetting ;
+    mls:specifiedBy res:exec_1b1883207443_pricePredictionModel_hyperParameter_bootstrap ;
+    mls:hasValue "true"^^xsd:boolean .
+
+res:exec_1b1883207443_pricePredictionModel_hyperParameter_ccp_alpha
+    a mls:HyperParameter ;
+    rdfs:label "ccp_alpha" .
+
+res:exec_1b1883207443_pricePredictionModel_setting_ccp_alpha
+    a mls:HyperParameterSetting ;
+    mls:specifiedBy res:exec_1b1883207443_pricePredictionModel_hyperParameter_ccp_alpha ;
+    mls:hasValue "0.0"^^xsd:decimal .
+
+res:exec_1b1883207443_pricePredictionModel_hyperParameter_criterion
+    a mls:HyperParameter ;
+    rdfs:label "criterion" .
+
+res:exec_1b1883207443_pricePredictionModel_setting_criterion
+    a mls:HyperParameterSetting ;
+    mls:specifiedBy res:exec_1b1883207443_pricePredictionModel_hyperParameter_criterion ;
+    mls:hasValue "squared_error" .
+
+res:exec_1b1883207443_pricePredictionModel_hyperParameter_max_depth
+    a mls:HyperParameter ;
+    rdfs:label "max_depth" .
+
+res:exec_1b1883207443_pricePredictionModel_setting_max_depth
+    a mls:HyperParameterSetting ;
+    mls:specifiedBy res:exec_1b1883207443_pricePredictionModel_hyperParameter_max_depth .
+
+res:exec_1b1883207443_pricePredictionModel_hyperParameter_max_features
+    a mls:HyperParameter ;
+    rdfs:label "max_features" .
+
+res:exec_1b1883207443_pricePredictionModel_setting_max_features
+    a mls:HyperParameterSetting ;
+    mls:specifiedBy res:exec_1b1883207443_pricePredictionModel_hyperParameter_max_features ;
+    mls:hasValue "1.0"^^xsd:decimal .
+
+res:exec_1b1883207443_pricePredictionModel_hyperParameter_max_leaf_nodes
+    a mls:HyperParameter ;
+    rdfs:label "max_leaf_nodes" .
+
+res:exec_1b1883207443_pricePredictionModel_setting_max_leaf_nodes
+    a mls:HyperParameterSetting ;
+    mls:specifiedBy res:exec_1b1883207443_pricePredictionModel_hyperParameter_max_leaf_nodes .
+
+res:exec_1b1883207443_pricePredictionModel_hyperParameter_max_samples
+    a mls:HyperParameter ;
+    rdfs:label "max_samples" .
+
+res:exec_1b1883207443_pricePredictionModel_setting_max_samples
+    a mls:HyperParameterSetting ;
+    mls:specifiedBy res:exec_1b1883207443_pricePredictionModel_hyperParameter_max_samples .
+
+res:exec_1b1883207443_pricePredictionModel_hyperParameter_min_impurity_decrease
+    a mls:HyperParameter ;
+    rdfs:label "min_impurity_decrease" .
+
+res:exec_1b1883207443_pricePredictionModel_setting_min_impurity_decrease
+    a mls:HyperParameterSetting ;
+    mls:specifiedBy res:exec_1b1883207443_pricePredictionModel_hyperParameter_min_impurity_decrease ;
+    mls:hasValue "0.0"^^xsd:decimal .
+
+res:exec_1b1883207443_pricePredictionModel_hyperParameter_min_samples_leaf
+    a mls:HyperParameter ;
+    rdfs:label "min_samples_leaf" .
+
+res:exec_1b1883207443_pricePredictionModel_setting_min_samples_leaf
+    a mls:HyperParameterSetting ;
+    mls:specifiedBy res:exec_1b1883207443_pricePredictionModel_hyperParameter_min_samples_leaf ;
+    mls:hasValue "1"^^xsd:integer .
+
+res:exec_1b1883207443_pricePredictionModel_hyperParameter_min_samples_split
+    a mls:HyperParameter ;
+    rdfs:label "min_samples_split" .
+
+res:exec_1b1883207443_pricePredictionModel_setting_min_samples_split
+    a mls:HyperParameterSetting ;
+    mls:specifiedBy res:exec_1b1883207443_pricePredictionModel_hyperParameter_min_samples_split ;
+    mls:hasValue "2"^^xsd:integer .
+
+res:exec_1b1883207443_pricePredictionModel_hyperParameter_min_weight_fraction_leaf
+    a mls:HyperParameter ;
+    rdfs:label "min_weight_fraction_leaf" .
+
+res:exec_1b1883207443_pricePredictionModel_setting_min_weight_fraction_leaf
+    a mls:HyperParameterSetting ;
+    mls:specifiedBy res:exec_1b1883207443_pricePredictionModel_hyperParameter_min_weight_fraction_leaf ;
+    mls:hasValue "0.0"^^xsd:decimal .
+
+res:exec_1b1883207443_pricePredictionModel_hyperParameter_monotonic_cst
+    a mls:HyperParameter ;
+    rdfs:label "monotonic_cst" .
+
+res:exec_1b1883207443_pricePredictionModel_setting_monotonic_cst
+    a mls:HyperParameterSetting ;
+    mls:specifiedBy res:exec_1b1883207443_pricePredictionModel_hyperParameter_monotonic_cst .
+
+res:exec_1b1883207443_pricePredictionModel_hyperParameter_n_estimators
+    a mls:HyperParameter ;
+    rdfs:label "n_estimators" .
+
+res:exec_1b1883207443_pricePredictionModel_setting_n_estimators
+    a mls:HyperParameterSetting ;
+    mls:specifiedBy res:exec_1b1883207443_pricePredictionModel_hyperParameter_n_estimators ;
+    mls:hasValue "200"^^xsd:integer .
+
+res:exec_1b1883207443_pricePredictionModel_hyperParameter_n_jobs
+    a mls:HyperParameter ;
+    rdfs:label "n_jobs" .
+
+res:exec_1b1883207443_pricePredictionModel_setting_n_jobs
+    a mls:HyperParameterSetting ;
+    mls:specifiedBy res:exec_1b1883207443_pricePredictionModel_hyperParameter_n_jobs ;
+    mls:hasValue "-1"^^xsd:integer .
+
+res:exec_1b1883207443_pricePredictionModel_hyperParameter_oob_score
+    a mls:HyperParameter ;
+    rdfs:label "oob_score" .
+
+res:exec_1b1883207443_pricePredictionModel_setting_oob_score
+    a mls:HyperParameterSetting ;
+    mls:specifiedBy res:exec_1b1883207443_pricePredictionModel_hyperParameter_oob_score ;
+    mls:hasValue "false"^^xsd:boolean .
+
+res:exec_1b1883207443_pricePredictionModel_hyperParameter_random_state
+    a mls:HyperParameter ;
+    rdfs:label "random_state" .
+
+res:exec_1b1883207443_pricePredictionModel_setting_random_state
+    a mls:HyperParameterSetting ;
+    mls:specifiedBy res:exec_1b1883207443_pricePredictionModel_hyperParameter_random_state ;
+    mls:hasValue "42"^^xsd:integer .
+
+res:exec_1b1883207443_pricePredictionModel_hyperParameter_verbose
+    a mls:HyperParameter ;
+    rdfs:label "verbose" .
+
+res:exec_1b1883207443_pricePredictionModel_setting_verbose
+    a mls:HyperParameterSetting ;
+    mls:specifiedBy res:exec_1b1883207443_pricePredictionModel_hyperParameter_verbose ;
+    mls:hasValue "0"^^xsd:integer .
+
+res:exec_1b1883207443_pricePredictionModel_hyperParameter_warm_start
+    a mls:HyperParameter ;
+    rdfs:label "warm_start" .
+
+res:exec_1b1883207443_pricePredictionModel_setting_warm_start
+    a mls:HyperParameterSetting ;
+    mls:specifiedBy res:exec_1b1883207443_pricePredictionModel_hyperParameter_warm_start ;
+    mls:hasValue "false"^^xsd:boolean .
+
+res:exec_1b1883207443_pricePredictionModel_learned_n_features_in
+    a mls:ModelCharacteristic ;
+    rdfs:label "n_features_in_" ;
+    mls:hasValue "30"^^xsd:integer .
+
+res:exec_1b1883207443_pricePredictionModel_learned_feature_names_in
+    a mls:ModelCharacteristic ;
+    rdfs:label "feature_names_in_" ;
+    mls:hasValue "Rooms, Bathroom, Car, Distance, Lattitude, Longtitude, Propertycount, SaleYear, SaleMonth, DaysSinceStart, PropertyAge, LogLandsize, LogBuildingArea, BathroomsPerRoom, BuildingArea_missing, YearBuilt_missing, Landsize_missing, Car_missing, Bathroom_missing, Type_h, Type_t, Type_u, Region_EasternMetropolitan, Region_EasternVictoria, Region_NorthernMetropolitan, Region_NorthernVictoria, Region_SouthEasternMetropolitan, Region_SouthernMetropolitan, Region_WesternMetropolitan, Region_WesternVictoria" .
+
